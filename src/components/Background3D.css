@@ -1,0 +1,46 @@
+.background-3d {
+  position: fixed;
+  inset: 0;
+  z-index: -10;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.background-3d canvas {
+  display: block;
+}
+
+.background-3d__particles {
+  position: absolute;
+  inset: 0;
+  z-index: -9;
+  pointer-events: none;
+}
+
+.background-3d__particle {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--size);
+  height: var(--size);
+  background: radial-gradient(circle, rgba(144, 238, 255, var(--alpha)) 0%, transparent 60%);
+  border-radius: 50%;
+  filter: blur(1px);
+  animation: floatParticle var(--duration) ease-in-out infinite;
+  animation-delay: var(--delay);
+}
+
+@keyframes floatParticle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(12px, -14px, 0) scale(1.18);
+  }
+}
+
+@media (max-width: 720px) {
+  .background-3d {
+    opacity: 0.92;
+  }
+}

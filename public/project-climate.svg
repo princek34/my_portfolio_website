@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <linearGradient id="bgGradient5" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#0a4f3c;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#155e5b;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bgGradient5)"/>
+  <circle cx="200" cy="130" r="70" fill="#1a8566" opacity="0.9"/>
+  <path d="M 150 100 Q 160 95 170 105 Q 165 115 155 110 Z" fill="#2db380"/>
+  <path d="M 220 110 Q 240 105 250 120 Q 245 135 225 130 Z" fill="#2db380"/>
+  <circle cx="180" cy="120" r="4" fill="#ff6b6b"/>
+  <circle cx="220" cy="140" r="4" fill="#ff6b6b"/>
+  <circle cx="200" cy="180" r="4" fill="#ff6b6b"/>
+  <g>
+    <rect x="50" y="240" width="80" height="45" fill="rgba(255, 255, 255, 0.1)" rx="8" stroke="#ff6b6b" stroke-width="2"/>
+    <text x="90" y="258" font-size="12" fill="#ff6b6b" text-anchor="middle" font-weight="bold">Temperature</text>
+    <text x="90" y="275" font-size="11" fill="#fff" text-anchor="middle">+2.1°C</text>
+    <rect x="160" y="240" width="80" height="45" fill="rgba(255, 255, 255, 0.1)" rx="8" stroke="#4ecdc4" stroke-width="2"/>
+    <text x="200" y="258" font-size="12" fill="#4ecdc4" text-anchor="middle" font-weight="bold">CO2 Level</text>
+    <text x="200" y="275" font-size="11" fill="#fff" text-anchor="middle">418 ppm</text>
+    <rect x="270" y="240" width="80" height="45" fill="rgba(255, 255, 255, 0.1)" rx="8" stroke="#a8dadc" stroke-width="2"/>
+    <text x="310" y="258" font-size="12" fill="#a8dadc" text-anchor="middle" font-weight="bold">Sea Level</text>
+    <text x="310" y="275" font-size="11" fill="#fff" text-anchor="middle">+8.4mm</text>
+  </g>
+  <text x="200" y="35" font-size="18" font-weight="bold" fill="#4ecdc4" text-anchor="middle">Climate Impact Prediction</text>
+</svg>

@@ -1,0 +1,43 @@
+.contact {
+  text-align: center;
+}
+
+.contact__inner {
+  max-width: 640px;
+}
+
+.contact__title {
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  margin-bottom: 20px;
+}
+
+.contact__title span {
+  color: var(--cyan);
+}
+
+.contact__desc {
+  color: var(--text-dim);
+  font-size: 1.05rem;
+  margin-bottom: 40px;
+}
+
+.contact__actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 44px;
+}
+
+.contact__socials {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  color: var(--text-dim);
+}
+
+.contact__socials a:hover {
+  color: var(--amber);
+}
