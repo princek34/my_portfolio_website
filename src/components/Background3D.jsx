@@ -24,10 +24,10 @@ export default function Background3D() {
     scene.add(cameraGroup)
 
     const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: !mobile })
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1 : 1.5))
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, mobile ? 1 : 1.2))
     renderer.setSize(mount.clientWidth, mount.clientHeight)
     renderer.setClearColor(0x0a0f1c, 0)
-    renderer.outputEncoding = THREE.sRGBEncoding
+    renderer.outputColorSpace = THREE.SRGBColorSpace
     mount.appendChild(renderer.domElement)
 
     const ambientLight = new THREE.AmbientLight(0x9fb6ff, 0.35)
@@ -41,22 +41,22 @@ export default function Background3D() {
     fillLight.position.set(5, -3, 4)
     scene.add(fillLight)
 
-    const starCount = mobile ? 900 : 2000
+    const starCount = mobile ? 120 : 220
     const starsGeometry = new THREE.BufferGeometry()
     const starsPositions = new Float32Array(starCount * 3)
     const starsColors = new Float32Array(starCount * 3)
 
     for (let i = 0; i < starCount; i += 1) {
-      const x = randomBetween(-100, 100)
-      const y = randomBetween(-35, 35)
-      const z = randomBetween(-140, -15)
+      const x = randomBetween(-90, 90)
+      const y = randomBetween(-28, 28)
+      const z = randomBetween(-120, -20)
       starsPositions[i * 3] = x
       starsPositions[i * 3 + 1] = y
       starsPositions[i * 3 + 2] = z
 
-      const brightness = randomBetween(0.6, 1)
-      starsColors[i * 3] = 0.7 + brightness * 0.3
-      starsColors[i * 3 + 1] = 0.8 + brightness * 0.15
+      const brightness = randomBetween(0.55, 0.95)
+      starsColors[i * 3] = 0.72 + brightness * 0.2
+      starsColors[i * 3 + 1] = 0.8 + brightness * 0.12
       starsColors[i * 3 + 2] = 1
     }
 
@@ -64,10 +64,10 @@ export default function Background3D() {
     starsGeometry.setAttribute('color', new THREE.BufferAttribute(starsColors, 3))
 
     const starsMaterial = new THREE.PointsMaterial({
-      size: mobile ? 1.2 : 1.8,
+      size: mobile ? 0.9 : 1.1,
       vertexColors: true,
       transparent: true,
-      opacity: 0.88,
+      opacity: 0.55,
       depthWrite: false,
       sizeAttenuation: true,
     })
@@ -75,234 +75,64 @@ export default function Background3D() {
     const starField = new THREE.Points(starsGeometry, starsMaterial)
     scene.add(starField)
 
-    const dustCount = mobile ? 180 : 420
-    const dustGeometry = new THREE.BufferGeometry()
-    const dustPositions = new Float32Array(dustCount * 3)
-    const dustColors = new Float32Array(dustCount * 3)
+    const universeGroup = new THREE.Group()
+    scene.add(universeGroup)
+    const movingStars = []
+    const planetMaterials = []
+    const planetCount = mobile ? 1 : 2
+    const planetSizes = [0.55, 0.75, 0.95]
+    const planetColors = [0x4fb8ff, 0x8b6bff, 0x4de0ff]
 
-    for (let i = 0; i < dustCount; i += 1) {
-      dustPositions[i * 3] = randomBetween(-90, 90)
-      dustPositions[i * 3 + 1] = randomBetween(-30, 30)
-      dustPositions[i * 3 + 2] = randomBetween(-110, -10)
-      dustColors[i * 3] = 0.3
-      dustColors[i * 3 + 1] = 0.45
-      dustColors[i * 3 + 2] = 0.7
-    }
-
-    dustGeometry.setAttribute('position', new THREE.BufferAttribute(dustPositions, 3))
-    dustGeometry.setAttribute('color', new THREE.BufferAttribute(dustColors, 3))
-
-    const dustMaterial = new THREE.PointsMaterial({
-      size: mobile ? 18 : 22,
-      color: 0x80d6ff,
-      transparent: true,
-      opacity: 0.08,
-      depthWrite: false,
-      sizeAttenuation: true,
-    })
-
-    const dustField = new THREE.Points(dustGeometry, dustMaterial)
-    scene.add(dustField)
-
-    const planetGroup = new THREE.Group()
-    scene.add(planetGroup)
-
-    const createPlanet = (radius, color, emissive, position, ringColor, ringOpacity) => {
-      const geometry = new THREE.SphereGeometry(radius, 36, 32)
+    for (let i = 0; i < planetCount; i += 1) {
       const material = new THREE.MeshStandardMaterial({
-        color,
-        emissive,
-        roughness: 0.35,
-        metalness: 0.05,
+        color: planetColors[i % planetColors.length],
+        emissive: planetColors[i % planetColors.length],
+        emissiveIntensity: 0.06,
+        roughness: 0.55,
+        metalness: 0.03,
         transparent: true,
-        opacity: 0.98,
+        opacity: 0.78,
       })
-      const mesh = new THREE.Mesh(geometry, material)
-      mesh.position.set(...position)
-      mesh.receiveShadow = false
-      mesh.castShadow = false
-
-      if (ringColor) {
-        const ring = new THREE.RingGeometry(radius * 1.22, radius * 1.45, 64)
-        const ringMaterial = new THREE.MeshBasicMaterial({
-          color: ringColor,
-          transparent: true,
-          opacity: ringOpacity,
-          side: THREE.DoubleSide,
-        })
-        const ringMesh = new THREE.Mesh(ring, ringMaterial)
-        ringMesh.rotation.x = Math.PI / 2
-        ringMesh.position.copy(mesh.position)
-        mesh.add(ringMesh)
-      }
-
-      planetGroup.add(mesh)
-      return mesh
-    }
-
-    const planets = [
-      createPlanet(1.25, 0x4db0ff, 0x234d95, [-3.7, 0.9, -18], 0x45f7ff, 0.28),
-      createPlanet(0.95, 0x1b1f39, 0x1b1f39, [4.1, -0.5, -22], 0x8c68ff, 0.2),
-      createPlanet(0.6, 0x9a68ff, 0x510eff, [2.5, 2.1, -13], 0x883dff, 0.18),
-      createPlanet(0.72, 0x6ab8ff, 0x0b1a43, [-1.2, -2.3, -16], 0x7effff, 0.22),
-    ]
-
-    planets.forEach((planet, index) => {
+      const planet = new THREE.Mesh(new THREE.SphereGeometry(planetSizes[i], 24, 24), material)
+      planet.position.set(randomBetween(-4.8, 4.8), randomBetween(-2.4, 2.4), randomBetween(-20, -10))
       planet.userData = {
-        base: planet.position.clone(),
-        speed: randomBetween(0.0009, 0.0016),
-        offset: randomBetween(0.4, 1.3) + index,
-      }
-    })
-
-    const orbs = new THREE.Group()
-    scene.add(orbs)
-    const orbColors = [0x68f7ff, 0xb47efe, 0x8cf0ff, 0xffffff]
-    const orbCount = mobile ? 4 : 8
-    for (let i = 0; i < orbCount; i += 1) {
-      const orb = new THREE.Mesh(
-        new THREE.SphereGeometry(randomBetween(0.09, 0.18), 18, 18),
-        new THREE.MeshBasicMaterial({
-          color: orbColors[i % orbColors.length],
-          transparent: true,
-          opacity: 0.55,
-        }),
-      )
-      orb.position.set(randomBetween(-5, 5), randomBetween(-2.5, 2.5), randomBetween(-20, -9))
-      orb.userData = { speed: randomBetween(0.002, 0.005), phase: randomBetween(0, Math.PI * 2) }
-      orbs.add(orb)
-    }
-
-    const cosmicParticles = new THREE.Group()
-    scene.add(cosmicParticles)
-    const particleMaterial = new THREE.MeshBasicMaterial({
-      color: 0x8ce7ff,
-      transparent: true,
-      opacity: 0.32,
-    })
-    for (let i = 0; i < (mobile ? 14 : 24); i += 1) {
-      const particle = new THREE.Mesh(
-        new THREE.SphereGeometry(randomBetween(0.04, 0.09), 12, 12),
-        particleMaterial,
-      )
-      particle.position.set(randomBetween(-18, 18), randomBetween(-10, 9), randomBetween(-32, -8))
-      particle.userData = {
         speed: randomBetween(0.0006, 0.0011),
         phase: randomBetween(0, Math.PI * 2),
-        baseX: particle.position.x,
-        baseY: particle.position.y,
+        baseX: planet.position.x,
+        baseY: planet.position.y,
       }
-      cosmicParticles.add(particle)
+      planetMaterials.push(material)
+      universeGroup.add(planet)
     }
 
-    const ringedPlanet = createPlanet(1.5, 0x254b7a, 0x0a1a2e, [-6.5, 2.8, -24], 0x4fc8ff, 0.16)
-    ringedPlanet.userData = { base: ringedPlanet.position.clone(), speed: 0.0008, offset: 0.7 }
-
-    const techGroup = new THREE.Group()
-    scene.add(techGroup)
-    const techCount = mobile ? 8 : 16
-
-    const createTechObject = (shape, color, pos, scale = 1) => {
-      const material = new THREE.MeshStandardMaterial({
-        color,
-        emissive: 0x11364d,
-        emissiveIntensity: 0.2,
-        roughness: 0.35,
-        metalness: 0.7,
-      })
-      const mesh = new THREE.Mesh(shape, material)
-      mesh.position.set(...pos)
-      mesh.scale.setScalar(scale)
-      const edge = new THREE.LineSegments(
-        new THREE.EdgesGeometry(shape),
-        new THREE.LineBasicMaterial({ color: 0x67e3ff, transparent: true, opacity: 0.55 }),
+    const starCountExtra = mobile ? 6 : 8
+    for (let i = 0; i < starCountExtra; i += 1) {
+      const star = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.045, 0),
+        new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.45, depthWrite: false }),
       )
-      mesh.add(edge)
-      mesh.userData = { speed: randomBetween(0.0008, 0.0014), phase: randomBetween(0, Math.PI * 2) }
-      techGroup.add(mesh)
-      return mesh
+      star.position.set(randomBetween(-7, 7), randomBetween(-3.5, 3.5), randomBetween(-18, -8))
+      star.userData = {
+        speed: randomBetween(0.00035, 0.0008),
+        phase: randomBetween(0, Math.PI * 2),
+        baseX: star.position.x,
+        baseY: star.position.y,
+      }
+      movingStars.push(star)
+      universeGroup.add(star)
     }
 
-    for (let i = 0; i < techCount; i += 1) {
-      const geometryType = i % 4
-      const position = [randomBetween(-12, 12), randomBetween(-4, 4), randomBetween(-22, -10)]
-      const shape =
-        geometryType === 0
-          ? new THREE.BoxGeometry(0.9, 0.9, 0.35)
-          : geometryType === 1
-          ? new THREE.TorusGeometry(0.8, 0.12, 16, 80)
-          : geometryType === 2
-          ? new THREE.IcosahedronGeometry(0.65, 0)
-          : new THREE.OctahedronGeometry(0.6, 0)
-      createTechObject(shape, 0x60e2ff, position, randomBetween(0.8, 1.4))
-    }
-
-    const neuralGroup = new THREE.Group()
-    scene.add(neuralGroup)
-    const neuralNodes = []
-    const neuralCount = mobile ? 10 : 16
-    const layoutRadius = 3.4
-
-    for (let i = 0; i < neuralCount; i += 1) {
-      const angle = (Math.PI * 2 * i) / neuralCount
-      const node = new THREE.Mesh(
-        new THREE.SphereGeometry(0.1, 12, 12),
-        new THREE.MeshStandardMaterial({ color: 0x7ad7ff, emissive: 0x36d4ff, emissiveIntensity: 0.8, roughness: 0.25 }),
-      )
-      const x = Math.cos(angle) * layoutRadius
-      const y = randomBetween(-1.6, 1.6)
-      const z = Math.sin(angle) * layoutRadius - 15
-      node.position.set(x, y, z)
-      node.userData = { phase: randomBetween(0, Math.PI * 2), basePos: node.position.clone() }
-      neuralNodes.push(node)
-      neuralGroup.add(node)
-    }
-
-    const connectionPositions = new Float32Array(neuralCount * neuralCount * 3)
-    const connectionMaterial = new THREE.LineBasicMaterial({ color: 0x4fb3ff, transparent: true, opacity: 0.25 })
-    const connectionGeometry = new THREE.BufferGeometry()
-    connectionGeometry.setAttribute('position', new THREE.BufferAttribute(connectionPositions, 3))
-    const connectionLines = new THREE.LineSegments(connectionGeometry, connectionMaterial)
-    neuralGroup.add(connectionLines)
-
-    const updateConnections = () => {
-      const positions = connectionGeometry.attributes.position.array
-      let index = 0
-      neuralNodes.forEach((nodeA, aIndex) => {
-        neuralNodes.forEach((nodeB, bIndex) => {
-          if (aIndex === bIndex || Math.abs(aIndex - bIndex) > 3) return
-          positions[index++] = nodeA.position.x
-          positions[index++] = nodeA.position.y
-          positions[index++] = nodeA.position.z
-          positions[index++] = nodeB.position.x
-          positions[index++] = nodeB.position.y
-          positions[index++] = nodeB.position.z
-        })
-      })
-      connectionGeometry.setDrawRange(0, index / 3)
-      connectionGeometry.attributes.position.needsUpdate = true
-    }
-
-    updateConnections()
-
-    const grid = new THREE.GridHelper(160, 120, 0x19f8ff, 0x173656)
-    grid.material.opacity = 0.16
+    const grid = new THREE.GridHelper(140, 90, 0x19f8ff, 0x173656)
+    grid.material.opacity = 0.05
     grid.material.transparent = true
     grid.rotation.x = Math.PI / 2
     grid.position.y = -3.4
     scene.add(grid)
 
-    const scanLines = new THREE.Mesh(
-      new THREE.PlaneGeometry(120, 60, 1, 1),
-      new THREE.MeshBasicMaterial({ color: 0x53d8ff, transparent: true, opacity: 0.04, side: THREE.DoubleSide }),
-    )
-    scanLines.rotation.x = Math.PI / 2
-    scanLines.position.y = -3.39
-    scene.add(scanLines)
-
     const useReducedEffects = preferReduced || mobile
     const mouse = { x: 0, y: 0 }
     const scrollState = { offset: 0 }
+    let isVisible = !document.hidden
 
     const handlePointerMove = (event) => {
       mouse.x = (event.clientX / mount.clientWidth - 0.5) * 2
@@ -321,61 +151,42 @@ export default function Background3D() {
       camera.updateProjectionMatrix()
     }
 
+    const handleVisibility = () => {
+      isVisible = !document.hidden
+      if (isVisible && rafId === null) {
+        clock.start()
+        animate()
+      }
+    }
+
     window.addEventListener('mousemove', handlePointerMove)
     window.addEventListener('scroll', handleScroll, { passive: true })
     window.addEventListener('resize', resizeRenderer)
+    document.addEventListener('visibilitychange', handleVisibility)
 
     let rafId = null
     const clock = new THREE.Clock()
 
     const animate = () => {
+      if (document.hidden) {
+        rafId = null
+        return
+      }
       const elapsed = clock.getElapsedTime()
 
-      cameraGroup.rotation.x += (mouse.y * 0.12 - cameraGroup.rotation.x) * 0.04
-      cameraGroup.rotation.y += (mouse.x * 0.14 - cameraGroup.rotation.y) * 0.04
-      camera.position.z = 11 + scrollState.offset * 1.2
-      starField.rotation.y = elapsed * 0.002
-      dustField.rotation.y = elapsed * 0.0012
+      cameraGroup.rotation.x += (mouse.y * 0.04 - cameraGroup.rotation.x) * 0.025
+      cameraGroup.rotation.y += (mouse.x * 0.05 - cameraGroup.rotation.y) * 0.025
+      camera.position.z = 11.1 + scrollState.offset * 0.4
+      starField.rotation.y = elapsed * 0.0004
 
-      planets.forEach((planet, idx) => {
-        planet.rotation.y += 0.002 + idx * 0.0004
-        planet.position.x = planet.userData.base.x + Math.sin(elapsed * planet.userData.speed * 220 + planet.userData.offset) * 0.35
-        planet.position.y = planet.userData.base.y + Math.cos(elapsed * planet.userData.speed * 210 + planet.userData.offset) * 0.25
+      universeGroup.children.forEach((obj) => {
+        if (!obj.userData) return
+        obj.position.x = obj.userData.baseX + Math.sin(elapsed * obj.userData.speed * 50 + obj.userData.phase) * 0.08
+        obj.position.y = obj.userData.baseY + Math.cos(elapsed * obj.userData.speed * 44 + obj.userData.phase) * 0.06
       })
-
-      orbs.children.forEach((orb) => {
-        orb.position.x += Math.sin(elapsed * orb.userData.speed + orb.userData.phase) * 0.0014
-        orb.position.y += Math.cos(elapsed * orb.userData.speed * 1.2 + orb.userData.phase) * 0.0016
-      })
-
-      cosmicParticles.children.forEach((particle, index) => {
-        particle.position.x = particle.userData.baseX + Math.sin(elapsed * particle.userData.speed * 62 + particle.userData.phase) * 0.18
-        particle.position.y = particle.userData.baseY + Math.cos(elapsed * particle.userData.speed * 45 + particle.userData.phase) * 0.16
-      })
-
-      if (ringedPlanet) {
-        ringedPlanet.position.x = ringedPlanet.userData.base.x + Math.sin(elapsed * ringedPlanet.userData.speed * 210 + ringedPlanet.userData.offset) * 0.4
-        ringedPlanet.position.y = ringedPlanet.userData.base.y + Math.cos(elapsed * ringedPlanet.userData.speed * 185 + ringedPlanet.userData.offset) * 0.26
-      }
-
-      techGroup.children.forEach((node, index) => {
-        node.rotation.x += node.userData.speed * 1.4
-        node.rotation.y += node.userData.speed * 1.1
-        const drift = 0.18 + index * 0.01
-        node.position.x += Math.sin(elapsed * node.userData.speed * 80 + node.userData.phase) * 0.0006
-        node.position.y += Math.cos(elapsed * node.userData.speed * 84 + node.userData.phase) * 0.0005
-        node.position.z += Math.sin(elapsed * node.userData.speed * 62 + node.userData.phase) * 0.0008
-      })
-
-      neuralNodes.forEach((node, index) => {
-        node.position.x = node.userData.basePos.x + Math.sin(elapsed * 1.3 + node.userData.phase) * 0.22
-        node.position.y = node.userData.basePos.y + Math.cos(elapsed * 1.1 + node.userData.phase * 1.5) * 0.18
-      })
-      updateConnections()
 
       if (!useReducedEffects) {
-        grid.material.opacity = 0.16 + Math.sin(elapsed * 0.5) * 0.02
-        scanLines.material.opacity = 0.04 + Math.cos(elapsed * 1.2) * 0.01
+        grid.material.opacity = 0.05 + Math.sin(elapsed * 0.5) * 0.008
       }
 
       renderer.render(scene, camera)
@@ -389,11 +200,11 @@ export default function Background3D() {
       window.removeEventListener('mousemove', handlePointerMove)
       window.removeEventListener('scroll', handleScroll)
       window.removeEventListener('resize', resizeRenderer)
+      document.removeEventListener('visibilitychange', handleVisibility)
       renderer.dispose()
       starsGeometry.dispose()
-      dustGeometry.dispose()
-      dustMaterial.dispose()
       starsMaterial.dispose()
+      planetMaterials.forEach((material) => material.dispose())
       renderer.domElement.remove()
     }
   }, [])

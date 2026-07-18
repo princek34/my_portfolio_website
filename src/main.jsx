@@ -1,30 +1,36 @@
-// import React from 'react'
-// import ReactDOM from 'react-dom/client'
-// import './styles/index.css'
-
-// const rootElement = typeof document !== 'undefined' ? document.getElementById('root') : null
-
-// if (rootElement) {
-//   import('./App.jsx').then(({ default: App }) => {
-//     ReactDOM.createRoot(rootElement).render(
-//       <React.StrictMode>
-//         <App />
-//       </React.StrictMode>,
-//     )
-//   })
-// }
-import React from 'react'
+import React, { Suspense } from 'react'
 import ReactDOM from 'react-dom/client'
 import './styles/index.css'
 
-const rootElement = typeof document !== 'undefined' ? document.getElementById('root') : null
+const rootElement =
+  typeof document !== 'undefined'
+    ? document.getElementById('root')
+    : null
+
+const App = React.lazy(() => import('./App.jsx'))
 
 if (rootElement) {
-  import('./App.jsx').then(({ default: App }) => {
-    ReactDOM.createRoot(rootElement).render(
-      <React.StrictMode>
+  ReactDOM.createRoot(rootElement).render(
+    <React.StrictMode>
+      <Suspense
+        fallback={
+          <div
+            style={{
+              height: '100vh',
+              display: 'grid',
+              placeItems: 'center',
+              background: '#050816',
+              color: '#ffffff',
+              fontSize: '1rem',
+              fontFamily: 'Inter, sans-serif',
+            }}
+          >
+            Loading Portfolio...
+          </div>
+        }
+      >
         <App />
-      </React.StrictMode>,
-    )
-  })
+      </Suspense>
+    </React.StrictMode>
+  )
 }

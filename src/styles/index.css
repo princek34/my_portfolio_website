@@ -65,9 +65,18 @@ body {
   min-height: 100vh;
 }
 
+main,
+.hero,
+section,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
 #root {
   position: relative;
   min-height: 100vh;
+  isolation: isolate;
 }
 
 html {
@@ -173,14 +182,18 @@ h4 {
 
 .section-title {
   font-size: clamp(1.8rem, 3.2vw, 2.6rem);
-  color: var(--text);
+  font-weight: 800;
+  color: #f4f7ff;
   margin-bottom: 12px;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 18px rgba(94, 234, 212, 0.12);
 }
 
 .section-desc {
-  color: var(--text-dim);
+  color: #dce6f9;
   max-width: 560px;
-  font-size: 1.02rem;
+  font-size: 1.04rem;
+  font-weight: 600;
   margin-bottom: 56px;
 }
 

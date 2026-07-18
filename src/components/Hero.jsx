@@ -105,10 +105,10 @@ export default function Hero() {
   const [showResumeToast, setShowResumeToast] = useState(false)
   const { rendered, done } = useTypewriter(BOOT_LINES, active)
   const typedRole = useLoopingTypewriter('Software Engineer and Full Stack AI/ML Engineer', active)
-  const heroRef = useRef(null)
+  const heroRef = useRef()
 
   useEffect(() => {
-    const t = setTimeout(() => setActive(true), 400)
+    const t = setTimeout(() => setActive(true), 700)
     return () => clearTimeout(t)
   }, [])
 
@@ -148,10 +148,16 @@ export default function Hero() {
             <a href="#projects" className="btn btn-ghost">
               view_repos
             </a>
-            <div className={`hero__resume-toast ${showResumeToast ? 'is-visible' : ''}`} role="status" aria-live="polite">
-              <span className="hero__resume-toast-icon">✓</span>
-              <span>Resume download started</span>
-            </div>
+          {showResumeToast && (
+  <div
+    className="hero__resume-toast"
+    role="status"
+    aria-live="polite"
+  >
+    <span className="hero__resume-toast-icon">✓</span>
+    <span>Resume download started</span>
+  </div>
+)}
           </div>
 
           <dl className="hero__stats">
@@ -167,7 +173,16 @@ export default function Hero() {
         <div className="hero__visual" aria-label="3D profile illustration">
           <div className="hero__portrait-card">
             <div className="glass" />
-            <img src={portraitImage} alt="Prince Kumar" className="hero__portrait" />
+            <img
+  src={portraitImage}
+  alt="Prince Kumar"
+  className="hero__portrait"
+  loading="eager"
+  fetchPriority="high"
+  decoding="async"
+  width="420"
+  height="420"
+/>
           </div>
           <div className="hero__terminal" role="img" aria-label="Terminal displaying developer profile">
             <div className="hero__terminal-bar">
