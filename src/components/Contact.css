@@ -1,14 +1,13 @@
-.contact {
-  text-align: center;
-}
-
-.contact__inner {
-  max-width: 640px;
+.contact__layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+  align-items: start;
 }
 
 .contact__title {
-  font-size: clamp(2rem, 4.5vw, 3rem);
-  margin-bottom: 20px;
+  font-size: clamp(2.1rem, 4.2vw, 3.1rem);
+  margin-bottom: 16px;
 }
 
 .contact__title span {
@@ -17,27 +16,95 @@
 
 .contact__desc {
   color: var(--text-dim);
-  font-size: 1.05rem;
-  margin-bottom: 40px;
+  font-size: 1rem;
+  max-width: 480px;
+  margin-bottom: 28px;
 }
 
-.contact__actions {
+.contact__quick {
   display: flex;
-  justify-content: center;
-  gap: 14px;
   flex-wrap: wrap;
-  margin-bottom: 44px;
+  gap: 12px;
+  margin-bottom: 32px;
 }
 
 .contact__socials {
   display: flex;
-  justify-content: center;
-  gap: 28px;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.contact__social {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   font-family: var(--font-mono);
-  font-size: 13.5px;
+  font-size: 13px;
+  color: var(--text-dim);
+  width: fit-content;
+  transition: color 0.2s ease;
+}
+
+.contact__social:hover {
+  color: var(--cyan);
+}
+
+.contact__form {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.field label {
+  font-family: var(--font-mono);
+  font-size: 12px;
   color: var(--text-dim);
 }
 
-.contact__socials a:hover {
-  color: var(--amber);
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(7, 11, 20, 0.78);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 0.94rem;
+  resize: vertical;
+  transition: border-color 0.2s ease;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--text-faint);
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--cyan);
+}
+
+.contact__error {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--danger);
+}
+
+.contact__submit {
+  width: 100%;
+}
+
+@media (max-width: 860px) {
+  .contact__layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
 }

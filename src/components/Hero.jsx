@@ -1,204 +1,136 @@
 import { useEffect, useRef, useState } from 'react'
+import { ArrowDownToLine, ArrowUpRight, Mail, MapPin, Sparkles } from 'lucide-react'
 import { profile, stats } from '../data.js'
 import './Hero.css'
 
-const portraitImage = '/prince_profile.jpeg'
+const PORTRAIT_SRC = '/prince_profile_studio.jpg'
 
-// Lines the terminal "types" out on load. Each entry is a command/output pair.
-const BOOT_LINES = [
-  { type: 'cmd', text: 'whoami' },
-  { type: 'out', text: 'prince_kumar — software engineer, ai/ml' },
-  { type: 'cmd', text: 'cat stack.json' },
-  { type: 'out', text: '["react", "node", "express", "python", "xgboost"]' },
-  { type: 'cmd', text: './run --status' },
-  { type: 'out', text: 'building full-stack apps and interpretable ML models', accent: true },
-]
-
-function useTypewriter(lines, active) {
-  const [rendered, setRendered] = useState([])
-  const [done, setDone] = useState(false)
+export default function Hero({ onNotify }) {
+  const [roleIndex, setRoleIndex] = useState(0)
+  const cardRef = useRef(null)
 
   useEffect(() => {
-    if (!active) return
-    let lineIndex = 0
-    let charIndex = 0
-    let current = ''
-    const buffer = []
-    let cancelled = false
-
-    function tick() {
-      if (cancelled) return
-      if (lineIndex >= lines.length) {
-        setDone(true)
-        return
-      }
-      const line = lines[lineIndex]
-      if (charIndex < line.text.length) {
-        current += line.text[charIndex]
-        charIndex += 1
-        setRendered([...buffer, { ...line, text: current }])
-        setTimeout(tick, line.type === 'cmd' ? 32 : 12)
-      } else {
-        buffer.push({ ...line, text: current })
-        lineIndex += 1
-        charIndex = 0
-        current = ''
-        setTimeout(tick, 220)
-      }
-    }
-    tick()
-    return () => {
-      cancelled = true
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [active])
-
-  return { rendered, done }
-}
-
-function useLoopingTypewriter(text, active) {
-  const [displayed, setDisplayed] = useState('')
-
-  useEffect(() => {
-    if (!active) return
-    let cancelled = false
-    let index = 0
-    let deleting = false
-    let timeoutId
-
-    const tick = () => {
-      if (cancelled) return
-
-      if (!deleting) {
-        if (index < text.length) {
-          index += 1
-          setDisplayed(text.slice(0, index))
-          timeoutId = setTimeout(tick, 90)
-        } else {
-          deleting = true
-          timeoutId = setTimeout(tick, 1200)
-        }
-      } else {
-        if (index > 0) {
-          index -= 1
-          setDisplayed(text.slice(0, index))
-          timeoutId = setTimeout(tick, 50)
-        } else {
-          deleting = false
-          timeoutId = setTimeout(tick, 400)
-        }
-      }
-    }
-
-    tick()
-    return () => {
-      cancelled = true
-      clearTimeout(timeoutId)
-    }
-  }, [active, text])
-
-  return displayed
-}
-
-export default function Hero() {
-  const [active, setActive] = useState(false)
-  const [showResumeToast, setShowResumeToast] = useState(false)
-  const { rendered, done } = useTypewriter(BOOT_LINES, active)
-  const typedRole = useLoopingTypewriter('Software Engineer and Full Stack AI/ML Engineer', active)
-  const heroRef = useRef()
-
-  useEffect(() => {
-    const t = setTimeout(() => setActive(true), 700)
-    return () => clearTimeout(t)
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (reduced) return undefined
+    const interval = window.setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % profile.rotatingRoles.length)
+    }, 2800)
+    return () => window.clearInterval(interval)
   }, [])
 
-  useEffect(() => {
-    if (!showResumeToast) return
-    const t = window.setTimeout(() => setShowResumeToast(false), 2200)
-    return () => window.clearTimeout(t)
-  }, [showResumeToast])
-
-  const handleResumeDownload = () => {
-    setShowResumeToast(true)
+  // Real pointer-driven 3D tilt (without overflow:hidden flattening preserve-3d)
+  const handlePointerMove = (event) => {
+    const card = cardRef.current
+    if (!card) return
+    const rect = card.getBoundingClientRect()
+    const px = (event.clientX - rect.left) / rect.width - 0.5
+    const py = (event.clientY - rect.top) / rect.height - 0.5
+    card.style.setProperty('--rx', `${(-py * 8).toFixed(2)}deg`)
+    card.style.setProperty('--ry', `${(px * 10).toFixed(2)}deg`)
+    card.style.setProperty('--mx', `${((px + 0.5) * 100).toFixed(1)}%`)
+    card.style.setProperty('--my', `${((py + 0.5) * 100).toFixed(1)}%`)
   }
 
-  const resumeUrl = '/Prince_CV_AIML_GGI - Copy.pdf (1).pdf'
+  const handlePointerLeave = () => {
+    const card = cardRef.current
+    if (!card) return
+    card.style.setProperty('--rx', '0deg')
+    card.style.setProperty('--ry', '0deg')
+    card.style.setProperty('--mx', '50%')
+    card.style.setProperty('--my', '30%')
+  }
 
   return (
-    <section id="top" className="hero" ref={heroRef}>
-      <div className="hero__grid" aria-hidden="true" />
+    <section id="top" className="hero">
       <div className="container hero__inner">
-        <div className="hero__copy reveal is-visible">
-          <p className="eyebrow">available for internships &amp; SDE roles</p>
+        <div className="hero__copy">
+          <div className="hero__status">
+            <span className="hero__status-dot" aria-hidden="true" />
+            <span>{profile.availability}</span>
+            <span className="hero__status-sep" aria-hidden="true">·</span>
+            <span className="hero__status-loc">
+              <MapPin size={12} aria-hidden="true" />
+              Ludhiana, IN
+            </span>
+          </div>
+
           <h1 className="hero__title">
-            <span className="hero__title-greeting">Hii I&apos;m</span>
-            <span className="hero__title-name">{profile.name}</span>
-            <span className="hero__title-sub">{typedRole}</span>
+            <span className="hero__greeting">Hi, I&apos;m</span>
+            <span className="hero__name">{profile.name}</span>
+            <span className="hero__role-slot" aria-live="off">
+              <span key={roleIndex} className="hero__role">
+                {profile.rotatingRoles[roleIndex]}
+              </span>
+            </span>
           </h1>
+
           <p className="hero__tagline">{profile.tagline}</p>
 
           <div className="hero__actions">
-            <a href={resumeUrl} download className="btn btn-resume" onClick={handleResumeDownload}>
-              <span className="btn__icon">⇩</span>
-              <span>download_resume</span>
-            </a>
-            <a href="#contact" className="btn btn-primary">
-              → get_in_touch
+            <a
+              href={profile.resume}
+              download="Prince_Kumar_Resume.pdf"
+              className="btn btn-primary"
+              onClick={() => onNotify?.('Resume download started')}
+            >
+              <ArrowDownToLine size={15} aria-hidden="true" />
+              Download Resume
             </a>
             <a href="#projects" className="btn btn-ghost">
-              view_repos
+              Explore Projects
+              <ArrowUpRight size={15} aria-hidden="true" />
             </a>
-          {showResumeToast && (
-  <div
-    className="hero__resume-toast"
-    role="status"
-    aria-live="polite"
-  >
-    <span className="hero__resume-toast-icon">✓</span>
-    <span>Resume download started</span>
-  </div>
-)}
+            <a href="#contact" className="btn btn-ghost">
+              <Mail size={15} aria-hidden="true" />
+              Contact
+            </a>
           </div>
 
           <dl className="hero__stats">
-            {stats.map((s) => (
-              <div key={s.label} className="hero__stat">
-                <dt>{s.value}</dt>
-                <dd>{s.label}</dd>
+            {stats.map((item) => (
+              <div key={item.label} className="hero__stat">
+                <dt>{item.value}</dt>
+                <dd>{item.label}</dd>
+                <span className="hero__stat-sub">{item.sub}</span>
               </div>
             ))}
           </dl>
         </div>
 
-        <div className="hero__visual" aria-label="3D profile illustration">
-          <div className="hero__portrait-card">
-            <div className="glass" />
-            <img
-  src={portraitImage}
-  alt="Prince Kumar"
-  className="hero__portrait"
-  loading="eager"
-  fetchPriority="high"
-  decoding="async"
-  width="420"
-  height="420"
-/>
-          </div>
-          <div className="hero__terminal" role="img" aria-label="Terminal displaying developer profile">
-            <div className="hero__terminal-bar">
-              <span className="hero__dot hero__dot--red" />
-              <span className="hero__dot hero__dot--amber" />
-              <span className="hero__dot hero__dot--green" />
-              <span className="hero__terminal-title">prince@portfolio: ~</span>
-            </div>
-            <div className="hero__terminal-body">
-              {rendered.map((line, i) => (
-                <div key={i} className={`hero__line hero__line--${line.type} ${line.accent ? 'is-accent' : ''}`}>
-                  {line.type === 'cmd' && <span className="hero__prompt">$</span>}
-                  <span>{line.text}</span>
+        <div className="hero__portrait-wrap">
+          <div
+            className="portrait-stage"
+            onPointerMove={handlePointerMove}
+            onPointerLeave={handlePointerLeave}
+          >
+            <div className="portrait-glow" aria-hidden="true" />
+            <div className="portrait-card" ref={cardRef}>
+              <div className="portrait-frame">
+                <img
+                  src={PORTRAIT_SRC}
+                  alt="Prince Kumar — Software Engineer specializing in Full Stack and AI/ML"
+                  width="720"
+                  height="960"
+                  fetchPriority="high"
+                  decoding="sync"
+                  className="portrait-img"
+                />
+                <div className="portrait-vignette" aria-hidden="true" />
+                <div className="portrait-sheen" aria-hidden="true" />
+              </div>
+
+              <div className="portrait-badge portrait-badge--bottom">
+                <span className="portrait-badge__dot" aria-hidden="true" />
+                <div>
+                  <strong>Full Stack + AI/ML</strong>
+                  <span>React · Node · XGBoost · SHAP</span>
                 </div>
-              ))}
-              {!done && <span className="hero__cursor" />}
+              </div>
+
+              <div className="portrait-badge portrait-badge--top">
+                <Sparkles size={13} aria-hidden="true" />
+                <span>B.Tech AI/ML · 8.35 CGPA</span>
+              </div>
             </div>
           </div>
         </div>

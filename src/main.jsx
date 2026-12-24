@@ -1,36 +1,17 @@
-import React, { Suspense } from 'react'
+import React from 'react'
 import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+import ErrorBoundary from './components/ErrorBoundary.jsx'
 import './styles/index.css'
 
-const rootElement =
-  typeof document !== 'undefined'
-    ? document.getElementById('root')
-    : null
-
-const App = React.lazy(() => import('./App.jsx'))
+const rootElement = document.getElementById('root')
 
 if (rootElement) {
   ReactDOM.createRoot(rootElement).render(
     <React.StrictMode>
-      <Suspense
-        fallback={
-          <div
-            style={{
-              height: '100vh',
-              display: 'grid',
-              placeItems: 'center',
-              background: '#050816',
-              color: '#ffffff',
-              fontSize: '1rem',
-              fontFamily: 'Inter, sans-serif',
-            }}
-          >
-            Loading Portfolio...
-          </div>
-        }
-      >
+      <ErrorBoundary>
         <App />
-      </Suspense>
-    </React.StrictMode>
+      </ErrorBoundary>
+    </React.StrictMode>,
   )
 }

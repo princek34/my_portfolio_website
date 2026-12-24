@@ -1,3 +1,4 @@
+import { Award } from 'lucide-react'
 import { certificates } from '../data.js'
 import { useReveal } from '../hooks/useReveal.js'
 import './Certificates.css'
@@ -8,22 +9,27 @@ export default function Certificates() {
   return (
     <section id="certificates" className="section certificates">
       <div className="container">
-        <p className="eyebrow">verified</p>
-        <h2 className="section-title">Certifications</h2>
+        <p className="eyebrow">credentials</p>
+        <h2 className="section-title">Certifications &amp; programs</h2>
+        <p className="section-desc">
+          Continuous learning across cloud infrastructure, full-stack systems, data science, and applied AI.
+        </p>
 
         <div className="certs__grid reveal" ref={ref}>
-          {certificates.map((c) => (
-            <div className="cert-card" key={c.id}>
-              <div className="cert-card__icon">✓</div>
-              <div>
-                <p className="cert-card__name">{c.name}</p>
+          {certificates.map((cert) => (
+            <article className="card-surface cert-card" key={cert.id}>
+              <span className="cert-card__icon" aria-hidden="true">
+                <Award size={18} />
+              </span>
+              <div className="cert-card__content">
+                <h3 className="cert-card__name">{cert.name}</h3>
                 <p className="cert-card__issuer">
-                  {c.issuer}
-                  {c.code ? ` · ${c.code}` : ''}
+                  {cert.issuer}
+                  {cert.code ? ` · ${cert.code}` : ''}
                 </p>
               </div>
-              <span className="cert-card__date">{c.date}</span>
-            </div>
+              <span className="cert-card__date">{cert.date}</span>
+            </article>
           ))}
         </div>
       </div>

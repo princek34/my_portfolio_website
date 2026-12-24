@@ -1,100 +1,86 @@
-import { useState } from 'react'
-import { experience, education } from '../data.js'
+import { ArrowUpRight, GraduationCap, Shield } from 'lucide-react'
+import { education, experience } from '../data.js'
 import { useReveal } from '../hooks/useReveal.js'
 import './Experience.css'
 
 export default function Experience() {
   const ref = useReveal()
-  const [activeMarksheet, setActiveMarksheet] = useState(null)
 
   return (
     <section id="experience" className="section experience">
       <div className="container">
-        <p className="eyebrow">log</p>
+        <p className="eyebrow">experience</p>
         <h2 className="section-title">Experience &amp; education</h2>
-        <p className="section-desc">Read top to bottom, like a build log — most recent first.</p>
+        <p className="section-desc">
+          A chronological engineering log — most recent roles first.
+        </p>
 
-        <div className="experience__log reveal" ref={ref}>
+        <div className="timeline reveal" ref={ref}>
           {experience.map((job) => (
-            <article className="log-entry" key={job.id}>
-              <div className="log-entry__rail">
-                <span className="log-entry__node" />
-              </div>
-              <div className="log-entry__content">
-                <div className="log-entry__meta">
-                  <span className="log-entry__branch">{job.branch}</span>
-                  <span className="log-entry__date">
-                    {job.start} → {job.end}
+            <article className="timeline__item" key={job.id}>
+              <span className="timeline__node" aria-hidden="true" />
+              <div className="card-surface timeline__card">
+                <div className="timeline__meta">
+                  <span className="timeline__branch">{job.branch}</span>
+                  <span className="timeline__type">{job.type}</span>
+                  <span className="timeline__date">
+                    {job.start} — {job.end}
                   </span>
                 </div>
-                <h3 className="log-entry__title">{job.role}</h3>
-                <p className="log-entry__org">{job.org}</p>
-                <ul className="log-entry__points">
-                  {job.points.map((p, i) => (
-                    <li key={i}>{p}</li>
+
+                <h3 className="timeline__role">{job.role}</h3>
+                <p className="timeline__org">{job.org}</p>
+
+                <ul className="timeline__points">
+                  {job.points.map((point, idx) => (
+                    <li key={idx}>{point}</li>
                   ))}
                 </ul>
+
+                {job.link && (
+                  <a
+                    href={job.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="timeline__link"
+                  >
+                    {job.linkLabel || 'View Repository'}
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                )}
               </div>
             </article>
           ))}
         </div>
 
-        <div className="education">
-          <h3 className="education__title">Education</h3>
-          <div className="education__grid">
+        <div className="edu">
+          <div className="edu__head">
+            <h3 className="edu__heading">
+              <GraduationCap size={20} className="edu__heading-icon" aria-hidden="true" />
+              Education
+            </h3>
+            <span className="edu__privacy">
+              <Shield size={13} aria-hidden="true" />
+              Official transcripts shared privately upon request
+            </span>
+          </div>
+
+          <div className="edu__grid">
             {education.map((ed) => (
-              <div
-                className={`education__card ${ed.marksheet ? 'education__card--clickable' : ''}`}
-                key={ed.id}
-                onClick={() => ed.marksheet && setActiveMarksheet(ed)}
-                role={ed.marksheet ? 'button' : undefined}
-                tabIndex={ed.marksheet ? 0 : undefined}
-                onKeyDown={(event) => {
-                  if (ed.marksheet && (event.key === 'Enter' || event.key === ' ')) {
-                    event.preventDefault()
-                    setActiveMarksheet(ed)
-                  }
-                }}
-              >
-                <div className="education__period">{ed.period}</div>
-                <p className="education__school">{ed.school}</p>
-                <p className="education__degree">{ed.degree}</p>
-                <div className="education__foot">
+              <article className="card-surface edu__card" key={ed.id}>
+                <span className="edu__period">{ed.period}</span>
+                <h4 className="edu__school">{ed.school}</h4>
+                <p className="edu__degree">{ed.degree}</p>
+                <p className="edu__note">{ed.note}</p>
+                <div className="edu__foot">
                   <span>{ed.location}</span>
-                  <span className="education__detail">{ed.detail}</span>
+                  <span className="edu__score">{ed.detail}</span>
                 </div>
-                {ed.marksheet && <span className="education__view">view marksheet</span>}
-              </div>
+              </article>
             ))}
           </div>
         </div>
       </div>
-
-      {activeMarksheet && (
-        <div className="marksheet-modal" role="dialog" aria-modal="true" aria-label="Marksheet preview" onClick={() => setActiveMarksheet(null)}>
-          <div className="marksheet-modal__panel" onClick={(event) => event.stopPropagation()}>
-            <button className="marksheet-modal__close" type="button" onClick={() => setActiveMarksheet(null)}>
-              ×
-            </button>
-            <div className="marksheet-modal__header">
-              <h3>{activeMarksheet.degree}</h3>
-              <span>{activeMarksheet.school}</span>
-            </div>
-            <div className="marksheet-modal__content">
-              {activeMarksheet.marksheet.match(/\.(jpe?g|png|webp)$/i) ? (
-                <img src={encodeURI(activeMarksheet.marksheet)} alt={`${activeMarksheet.degree} marksheet`} />
-              ) : (
-                <iframe
-                  src={encodeURI(activeMarksheet.marksheet)}
-                  title="Marksheet preview"
-                  frameBorder="0"
-                  loading="lazy"
-                />
-              )}
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   )
 }
