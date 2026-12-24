@@ -72,6 +72,22 @@ export default function CommandPalette({ open, onClose, onNotify }) {
         icon: Linkedin,
         run: () => window.open(profile.linkedin, '_blank', 'noopener,noreferrer'),
       },
+      {
+        id: 'act-leetcode',
+        group: 'Links',
+        label: 'Open LeetCode Profile',
+        hint: '50+ DSA',
+        icon: ArrowRight,
+        run: () => window.open(profile.leetcode, '_blank', 'noopener,noreferrer'),
+      },
+      {
+        id: 'act-hackerrank',
+        group: 'Links',
+        label: 'Open HackerRank Profile',
+        hint: 'Certified',
+        icon: ArrowRight,
+        run: () => window.open(profile.hackerrank, '_blank', 'noopener,noreferrer'),
+      },
     ]
 
     const projItems = projects.map((p) => ({

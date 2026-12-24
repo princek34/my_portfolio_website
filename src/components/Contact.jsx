@@ -3,11 +3,13 @@ import {
   ArrowDownToLine,
   ArrowUpRight,
   Check,
+  Code2,
   Copy,
   Github,
   Linkedin,
   Mail,
   Send,
+  Terminal,
 } from 'lucide-react'
 import { profile } from '../data.js'
 import { useReveal } from '../hooks/useReveal.js'
@@ -112,6 +114,16 @@ export default function Contact({ onNotify }) {
               <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="contact__social">
                 <Linkedin size={16} aria-hidden="true" />
                 <span>linkedin.com/in/prince-kumar</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+              <a href={profile.leetcode} target="_blank" rel="noopener noreferrer" className="contact__social">
+                <Code2 size={16} aria-hidden="true" />
+                <span>leetcode.com/u/Princek56</span>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+              <a href={profile.hackerrank} target="_blank" rel="noopener noreferrer" className="contact__social">
+                <Terminal size={16} aria-hidden="true" />
+                <span>hackerrank.com/princek07194</span>
                 <ArrowUpRight size={14} aria-hidden="true" />
               </a>
               <a href={`mailto:${profile.email}`} className="contact__social">

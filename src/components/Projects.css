@@ -150,6 +150,20 @@
   border-radius: 999px;
 }
 
+.repo-card__live {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--cyan);
+  background: var(--cyan-soft);
+  border: 1px solid var(--border-cyan);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.repo-card__link--demo {
+  color: var(--cyan);
+}
+
 .repo-card__title {
   font-size: 1.2rem;
   color: var(--text);

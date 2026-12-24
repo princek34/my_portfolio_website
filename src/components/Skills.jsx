@@ -1,9 +1,10 @@
 import {
   BrainCircuit,
   Code2,
-  Cpu,
-  Globe,
-  Wrench,
+  Database,
+  Layout,
+  Server,
+  Sparkles,
 } from 'lucide-react'
 import { skills } from '../data.js'
 import { useReveal } from '../hooks/useReveal.js'
@@ -11,10 +12,11 @@ import './Skills.css'
 
 const GROUP_ICONS = {
   languages: Code2,
-  web: Globe,
+  frontend: Layout,
+  backend: Server,
   ml: BrainCircuit,
-  tools: Wrench,
-  core: Cpu,
+  ai: Sparkles,
+  databases: Database,
 }
 
 export default function Skills() {

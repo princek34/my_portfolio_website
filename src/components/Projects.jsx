@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
   Activity,
-  ArrowRightLeft,
   ArrowUpRight,
-  BarChart3,
-  BookOpen,
-  Database,
+  ExternalLink,
   Github,
   KanbanSquare,
+  Mic,
+  Recycle,
+  ShieldCheck,
+  Users,
   X,
 } from 'lucide-react'
 import { projects } from '../data.js'
@@ -17,12 +18,12 @@ import './Projects.css'
 const CATEGORIES = ['All', 'AI / ML', 'Full Stack', 'Data & Cloud']
 
 const THEME_META = {
-  climate: { Icon: Activity, code: 'xgboost · shap', accent: 'cyan' },
-  quickdesk: { Icon: KanbanSquare, code: 'mern · rest api', accent: 'amber' },
-  student: { Icon: BarChart3, code: 'sklearn · analytics', accent: 'cyan' },
-  rural: { Icon: BookOpen, code: 'nlp · tensorflow', accent: 'cyan' },
-  bigquery: { Icon: Database, code: 'bigquery · node', accent: 'amber' },
-  currency: { Icon: ArrowRightLeft, code: 'live fx · js', accent: 'amber' },
+  voice: { Icon: Mic, code: 'voice ai · fastapi', accent: 'cyan' },
+  climate: { Icon: Activity, code: '48-class xgb · shap', accent: 'cyan' },
+  waste: { Icon: Recycle, code: 'resnet50 · vit', accent: 'cyan' },
+  quickdesk: { Icon: KanbanSquare, code: 'mern · auth', accent: 'amber' },
+  security: { Icon: ShieldCheck, code: 'fastapi · ai sec', accent: 'cyan' },
+  collab: { Icon: Users, code: 'yjs crdt · rbac', accent: 'amber' },
 }
 
 function ProjectPreview({ project }) {
@@ -39,7 +40,6 @@ function ProjectPreview({ project }) {
         <span className="proj-preview__period">{project.period}</span>
       </div>
 
-      {/* Cohesive, abstract architectural telemetry visual per project */}
       <div className="proj-preview__metrics">
         {project.metrics.map((metric) => (
           <div key={metric.label} className="proj-preview__metric">
@@ -84,7 +84,7 @@ export default function Projects() {
             <p className="eyebrow">projects</p>
             <h2 className="section-title">Selected engineering work</h2>
             <p className="section-desc">
-              Filter by domain or click any project card to read the problem statement, approach, and stack breakdown.
+              Resume flagships plus top GitHub builds — filter by domain or open any card for architecture details and live demos.
             </p>
           </div>
 
@@ -119,6 +119,7 @@ export default function Projects() {
                   <div className="repo-card__meta">
                     <span className="repo-card__cat">{project.category}</span>
                     {project.featured && <span className="repo-card__featured">Featured</span>}
+                    {project.demoUrl && <span className="repo-card__live">Live</span>}
                   </div>
 
                   <h3 className="repo-card__title">{project.title}</h3>
@@ -148,12 +149,24 @@ export default function Projects() {
                 </div>
 
                 <div className="repo-card__actions">
+                  {project.demoUrl && (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="repo-card__link repo-card__link--demo"
+                      aria-label={`Open live demo for ${project.title}`}
+                    >
+                      <ExternalLink size={13} aria-hidden="true" />
+                      Live
+                    </a>
+                  )}
                   <button
                     type="button"
                     className="repo-card__link"
                     onClick={() => setSelected(project)}
                   >
-                    Case Study
+                    Details
                     <ArrowUpRight size={14} aria-hidden="true" />
                   </button>
                   <a
@@ -184,7 +197,9 @@ export default function Projects() {
           <div className="modal-panel proj-modal" onClick={(e) => e.stopPropagation()}>
             <div className="proj-modal__head">
               <div>
-                <span className="repo-card__cat">{selected.category} · {selected.period}</span>
+                <span className="repo-card__cat">
+                  {selected.category} · {selected.period}
+                </span>
                 <h3 id="project-modal-title" className="proj-modal__title">
                   {selected.title}
                 </h3>
@@ -232,6 +247,17 @@ export default function Projects() {
               </div>
 
               <div className="proj-modal__foot">
+                {selected.demoUrl && (
+                  <a
+                    href={selected.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-amber"
+                  >
+                    <ExternalLink size={15} aria-hidden="true" />
+                    Live Demo
+                  </a>
+                )}
                 <a
                   href={selected.link}
                   target="_blank"

@@ -50,7 +50,7 @@ export default function Hero({ onNotify }) {
             <span className="hero__status-sep" aria-hidden="true">·</span>
             <span className="hero__status-loc">
               <MapPin size={12} aria-hidden="true" />
-              Ludhiana, IN
+              {profile.shortLocation}
             </span>
           </div>
 
@@ -123,13 +123,13 @@ export default function Hero({ onNotify }) {
                 <span className="portrait-badge__dot" aria-hidden="true" />
                 <div>
                   <strong>Full Stack + AI/ML</strong>
-                  <span>React · Node · XGBoost · SHAP</span>
+                  <span>React · FastAPI · XGBoost · Voice AI</span>
                 </div>
               </div>
 
               <div className="portrait-badge portrait-badge--top">
                 <Sparkles size={13} aria-hidden="true" />
-                <span>B.Tech AI/ML · 8.35 CGPA</span>
+                <span>B.Tech AI/ML · 7.84 CGPA</span>
               </div>
             </div>
           </div>
