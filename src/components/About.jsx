@@ -1,85 +1,53 @@
-import { GraduationCap, Layers, MapPin, ShieldCheck, Trophy } from 'lucide-react'
-import { achievements, education, profile } from '../data.js'
+import { education, profile } from '../data.js'
 import { useReveal } from '../hooks/useReveal.js'
 import './About.css'
 
 export default function About() {
   const ref = useReveal()
-  const primaryEducation = education[0]
+  const primary = education[0]
 
   return (
     <section id="about" className="section about">
       <div className="container reveal" ref={ref}>
-        <p className="eyebrow">about</p>
-        <h2 className="section-title">Taking models all the way to working software.</h2>
-        <p className="section-desc">
-          Building systems that stay fast in production and transparent to the people relying on them.
-        </p>
+        <p className="comment-eyebrow">// About me</p>
 
-        <div className="about__bento">
-          <article className="card-surface about__card about__card--wide">
-            <div className="about__card-head">
-              <Layers size={18} className="about__icon about__icon--cyan" aria-hidden="true" />
-              <span className="about__card-label">Engineering Summary</span>
-            </div>
-            <p className="about__summary">{profile.summary}</p>
-            <p className="about__summary about__summary--secondary">{profile.aboutExtended}</p>
-          </article>
+        <div className="about__top">
+          <div className="about__copy">
+            <h2 className="about__headline">
+              Hi, I&apos;m Prince. I turn ideas into working software.
+            </h2>
+            <p className="about__text">{profile.summary}</p>
+            <p className="about__text about__text--secondary">{profile.aboutExtended}</p>
+          </div>
 
-          <article className="card-surface about__card">
-            <div className="about__card-head">
-              <GraduationCap size={18} className="about__icon about__icon--amber" aria-hidden="true" />
-              <span className="about__card-label">Currently</span>
-            </div>
-            <h3 className="about__mini-title">{primaryEducation.degree}</h3>
-            <p className="about__mini-sub">{primaryEducation.school}</p>
-            <span className="tag">{primaryEducation.detail}</span>
-          </article>
-
-          <article className="card-surface about__card">
-            <div className="about__card-head">
-              <Trophy size={18} className="about__icon about__icon--amber" aria-hidden="true" />
-              <span className="about__card-label">Key Achievements</span>
-            </div>
-            <ul className="about__pillars">
-              {achievements.map((item) => (
-                <li key={item.title}>
-                  <strong>{item.title}</strong>
-                </li>
-              ))}
-            </ul>
-          </article>
-
-          <article className="card-surface about__card">
-            <div className="about__card-head">
-              <MapPin size={18} className="about__icon about__icon--cyan" aria-hidden="true" />
-              <span className="about__card-label">Location &amp; Availability</span>
-            </div>
-            <p className="about__mini-title">{profile.shortLocation}</p>
-            <p className="about__mini-sub">Originally from {profile.origin}</p>
-            <span className="about__trust">
-              <ShieldCheck size={14} aria-hidden="true" />
-              Remote &amp; onsite friendly
-            </span>
-          </article>
-
-          <article className="card-surface about__card about__card--terminal">
-            <div className="mini-term__bar">
-              <span className="mini-term__dot mini-term__dot--r" />
-              <span className="mini-term__dot mini-term__dot--a" />
-              <span className="mini-term__dot mini-term__dot--g" />
-              <span className="mini-term__title">prince@dev: ~</span>
-            </div>
-            <pre className="mini-term__code">
-              <code>
-                <span className="t-p">$</span> whoami{'\n'}
-                <span className="t-d">prince_kumar — swe / ai-ml</span>{'\n'}
-                <span className="t-p">$</span> cat stack.json{'\n'}
-                <span className="t-c">[&quot;react&quot;,&quot;fastapi&quot;,&quot;xgb&quot;,&quot;voice-ai&quot;]</span>
-              </code>
-            </pre>
-          </article>
+          <div className="about__portrait">
+            <img
+              src="/prince_profile_studio.jpg"
+              alt={`${profile.name} — ${profile.role}`}
+              width="720"
+              height="960"
+              decoding="sync"
+            />
+          </div>
         </div>
+
+        <dl className="about__meta">
+          <div className="about__meta-item">
+            <dt>DEGREE</dt>
+            <dd className="about__meta-val">{primary.degree}</dd>
+            <dd className="about__meta-sub">{primary.period}</dd>
+          </div>
+          <div className="about__meta-item">
+            <dt>CGPA</dt>
+            <dd className="about__meta-val">{primary.detail}</dd>
+            <dd className="about__meta-sub">{primary.school}</dd>
+          </div>
+          <div className="about__meta-item">
+            <dt>BASED IN</dt>
+            <dd className="about__meta-val">{profile.location}</dd>
+            <dd className="about__meta-sub">{profile.availability}</dd>
+          </div>
+        </dl>
       </div>
     </section>
   )

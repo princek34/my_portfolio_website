@@ -20,19 +20,19 @@ export default class ErrorBoundary extends Component {
             placeItems: 'center',
             padding: '24px',
             textAlign: 'center',
-            background: '#070b14',
-            color: '#eef2f9',
+            background: '#000000',
+            color: '#f5f5f5',
           }}
         >
           <div>
-            <h1 style={{ fontSize: '1.75rem', marginBottom: '12px' }}>Something went wrong.</h1>
-            <p style={{ color: '#a5b4cb', marginBottom: '20px' }}>
+            <h1 style={{ fontSize: '1.5rem', marginBottom: '10px' }}>Something went wrong.</h1>
+            <p style={{ color: '#b4b6bc', marginBottom: '20px', fontSize: '0.95rem' }}>
               Please reload the page to try again.
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="btn btn-primary"
+              className="btn-sharp btn-sharp--white"
             >
               Reload Page
             </button>

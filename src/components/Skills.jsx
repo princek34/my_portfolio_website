@@ -1,65 +1,41 @@
-import {
-  BrainCircuit,
-  Code2,
-  Database,
-  Layout,
-  Server,
-  Sparkles,
-} from 'lucide-react'
-import { skills } from '../data.js'
+import { certificates, education, profile, skills } from '../data.js'
 import { useReveal } from '../hooks/useReveal.js'
 import './Skills.css'
 
-const GROUP_ICONS = {
-  languages: Code2,
-  frontend: Layout,
-  backend: Server,
-  ml: BrainCircuit,
-  ai: Sparkles,
-  databases: Database,
-}
-
 export default function Skills() {
   const ref = useReveal()
+  const primaryEd = education[0]
+  const certSummary = [...new Set(certificates.map((c) => c.issuer))].join(', ')
 
   return (
     <section id="skills" className="section skills">
-      <div className="container">
-        <p className="eyebrow">stack</p>
-        <h2 className="section-title">What I build with</h2>
-        <p className="section-desc">
-          Organized by layer — from core programming languages to production web APIs, cloud tooling, and explainable ML.
-        </p>
+      <div className="container reveal" ref={ref}>
+        <p className="comment-eyebrow">// Skills</p>
+        <h2 className="section-heading">What I work with</h2>
 
-        <div className="skills__grid reveal" ref={ref}>
-          {skills.map((group) => {
-            const Icon = GROUP_ICONS[group.category] || Code2
-            const isAmber = group.accent === 'amber'
-            return (
-              <article
-                className={`card-surface skills__card ${isAmber ? 'skills__card--amber' : ''}`}
-                key={group.category}
-              >
-                <div className="skills__head">
-                  <span className={`skills__icon-wrap ${isAmber ? 'is-amber' : 'is-cyan'}`}>
-                    <Icon size={18} aria-hidden="true" />
-                  </span>
-                  <div>
-                    <h3 className="skills__title">{group.label}</h3>
-                    <span className="skills__count">{group.items.length} technologies</span>
-                  </div>
-                </div>
+        <div className="skills__grid">
+          {skills.map((group) => (
+            <div className="skills__group" key={group.category}>
+              <h3 className="skills__title">{group.label}</h3>
+              <p className="skills__items">{group.items.join(', ')}</p>
+            </div>
+          ))}
+        </div>
 
-                <ul className="skills__list">
-                  {group.items.map((item) => (
-                    <li key={item} className="skills__item">
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </article>
-            )
-          })}
+        <div className="skills__terminal" role="region" aria-label="Developer summary terminal">
+          <pre>
+            <code>
+              <span className="term-cmd">$ whoami</span>
+              {'\n'}
+              <span className="term-out">
+                &gt; {profile.name}, {profile.role} ({primaryEd.degree}, {primaryEd.detail})
+              </span>
+              {'\n'}
+              <span className="term-cmd">$ cat certifications.txt</span>
+              {'\n'}
+              <span className="term-out">&gt; {certSummary}</span>
+            </code>
+          </pre>
         </div>
       </div>
     </section>
