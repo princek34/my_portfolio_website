@@ -11,11 +11,11 @@ export default function Footer({ onOpenPalette }) {
         <div className="footer__actions">
           <button type="button" className="footer__btn" onClick={onOpenPalette}>
             <Search size={13} aria-hidden="true" />
-            Command Palette (Ctrl+K)
+            Quick Search (Ctrl+K)
           </button>
           <a href="#top" className="footer__btn">
             <ArrowUp size={13} aria-hidden="true" />
-            Back to top
+            Top
           </a>
         </div>
       </div>

@@ -1,101 +1,100 @@
-import { useEffect, useMemo, useState } from 'react'
-import {
-  Activity,
-  ArrowUpRight,
-  ExternalLink,
-  Github,
-  KanbanSquare,
-  Mic,
-  Recycle,
-  ShieldCheck,
-  Users,
-  X,
-} from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { ArrowUpRight, ExternalLink, Github, X } from 'lucide-react'
 import { projects } from '../data.js'
 import { useReveal } from '../hooks/useReveal.js'
+import ArchitectureDiagram from './ArchitectureDiagram.jsx'
+import InlineText from './InlineText.jsx'
 import './Projects.css'
 
-const CATEGORIES = ['All', 'AI / ML', 'Full Stack', 'Data & Cloud']
+const CATEGORIES = ['All', 'Systems & API', 'Full Stack', 'Applied ML']
 
-const THEME_META = {
-  voice: { Icon: Mic, code: 'voice ai · fastapi', accent: 'cyan' },
-  climate: { Icon: Activity, code: '48-class xgb · shap', accent: 'cyan' },
-  waste: { Icon: Recycle, code: 'resnet50 · vit', accent: 'cyan' },
-  quickdesk: { Icon: KanbanSquare, code: 'mern · auth', accent: 'amber' },
-  security: { Icon: ShieldCheck, code: 'fastapi · ai sec', accent: 'cyan' },
-  collab: { Icon: Users, code: 'yjs crdt · rbac', accent: 'amber' },
-}
-
-function ProjectPreview({ project }) {
-  const meta = THEME_META[project.theme] || THEME_META.climate
-  const { Icon } = meta
-
-  return (
-    <div className={`proj-preview proj-preview--${meta.accent}`} aria-hidden="true">
-      <div className="proj-preview__top">
-        <span className="proj-preview__badge">
-          <Icon size={14} />
-          {meta.code}
-        </span>
-        <span className="proj-preview__period">{project.period}</span>
-      </div>
-
-      <div className="proj-preview__metrics">
-        {project.metrics.map((metric) => (
-          <div key={metric.label} className="proj-preview__metric">
-            <strong>{metric.value}</strong>
-            <span>{metric.label}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-  )
-}
-
-export default function Projects() {
+export default function Projects({ selected, onSelectProject }) {
   const ref = useReveal()
   const [activeCategory, setActiveCategory] = useState('All')
-  const [selected, setSelected] = useState(null)
+  const modalRef = useRef(null)
+  const triggerRef = useRef(null)
 
   const filtered = useMemo(() => {
     if (activeCategory === 'All') return projects
     return projects.filter((p) => p.category === activeCategory)
   }, [activeCategory])
 
+  const openProject = (project) => {
+    triggerRef.current = document.activeElement
+    onSelectProject(project)
+  }
+
+  const closeProject = () => {
+    onSelectProject(null)
+  }
+
   useEffect(() => {
-    if (!selected) return undefined
+    if (!selected) {
+      if (triggerRef.current && typeof triggerRef.current.focus === 'function') {
+        triggerRef.current.focus()
+        triggerRef.current = null
+      }
+      return undefined
+    }
+
     const previousOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
+
+    const modalEl = modalRef.current
+    const focusables = modalEl
+      ? Array.from(
+          modalEl.querySelectorAll(
+            'button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])',
+          ),
+        )
+      : []
+    focusables[0]?.focus()
+
     const onKeyDown = (event) => {
-      if (event.key === 'Escape') setSelected(null)
+      if (event.key === 'Escape') {
+        onSelectProject(null)
+        return
+      }
+      if (event.key === 'Tab' && focusables.length > 0) {
+        const first = focusables[0]
+        const last = focusables[focusables.length - 1]
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault()
+          last.focus()
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault()
+          first.focus()
+        }
+      }
     }
+
     window.addEventListener('keydown', onKeyDown)
     return () => {
       document.body.style.overflow = previousOverflow
       window.removeEventListener('keydown', onKeyDown)
     }
-  }, [selected])
+  }, [selected, onSelectProject])
 
   return (
-    <section id="projects" className="section projects">
+    <section id="work" className="section projects">
       <div className="container">
         <div className="section-header">
           <div>
-            <p className="eyebrow">projects</p>
-            <h2 className="section-title">Selected engineering work</h2>
+            <p className="eyebrow">Selected work</p>
+            <h2 className="section-title">Shipped systems &amp; case studies</h2>
             <p className="section-desc">
-              Resume flagships plus top GitHub builds — filter by domain or open any card for architecture details and live demos.
+              Every project below links to verified source code with real architecture diagrams, design trade-offs, and test/validation notes.
             </p>
           </div>
 
-          <div className="proj-filters" role="tablist" aria-label="Filter projects by category">
+          <div className="filter-tabs" role="tablist" aria-label="Filter projects by category">
             {CATEGORIES.map((category) => (
               <button
                 key={category}
                 type="button"
                 role="tab"
                 aria-selected={activeCategory === category}
-                className={`proj-filter ${activeCategory === category ? 'is-active' : ''}`}
+                className={`filter-tab ${activeCategory === category ? 'is-active' : ''}`}
                 onClick={() => setActiveCategory(category)}
               >
                 {category}
@@ -106,26 +105,30 @@ export default function Projects() {
 
         <div className="projects__grid reveal" ref={ref}>
           {filtered.map((project) => (
-            <article className="card-surface repo-card" key={project.id}>
+            <article className="panel panel--interactive proj-card" key={project.id}>
               <button
                 type="button"
-                className="repo-card__surface-btn"
-                onClick={() => setSelected(project)}
+                className="proj-card__btn"
+                onClick={() => openProject(project)}
                 aria-label={`Open case study for ${project.title}`}
               >
-                <ProjectPreview project={project} />
+                <div className="proj-card__diagram">
+                  <ArchitectureDiagram diagramKey={project.diagramKey} title={project.title} />
+                </div>
 
-                <div className="repo-card__body">
-                  <div className="repo-card__meta">
-                    <span className="repo-card__cat">{project.category}</span>
-                    {project.featured && <span className="repo-card__featured">Featured</span>}
-                    {project.demoUrl && <span className="repo-card__live">Live</span>}
+                <div className="proj-card__body">
+                  <div className="proj-card__meta">
+                    <span className="proj-card__cat">{project.category}</span>
+                    <span className="proj-card__period">{project.period}</span>
+                    {project.featured && <span className="proj-card__badge">Featured</span>}
+                    {project.demoUrl && <span className="proj-card__badge proj-card__badge--live">Live</span>}
                   </div>
 
-                  <h3 className="repo-card__title">{project.title}</h3>
-                  <p className="repo-card__desc">{project.description}</p>
+                  <h3 className="proj-card__title">{project.title}</h3>
+                  <p className="proj-card__desc">{project.description}</p>
+                  <p className="proj-card__proof">{project.repoProof}</p>
 
-                  <div className="repo-card__stack">
+                  <div className="proj-card__stack">
                     {project.stack.slice(0, 4).map((tech) => (
                       <span key={tech} className="tag">
                         {tech}
@@ -138,24 +141,16 @@ export default function Projects() {
                 </div>
               </button>
 
-              <div className="repo-card__foot">
-                <div className="repo-card__lang">
-                  <span
-                    className="repo-card__dot"
-                    style={{ background: project.langColor }}
-                    aria-hidden="true"
-                  />
-                  {project.lang}
-                </div>
+              <div className="proj-card__foot">
+                <span className="proj-card__lang">{project.lang}</span>
 
-                <div className="repo-card__actions">
+                <div className="proj-card__actions">
                   {project.demoUrl && (
                     <a
                       href={project.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="repo-card__link repo-card__link--demo"
-                      aria-label={`Open live demo for ${project.title}`}
+                      className="proj-card__link"
                     >
                       <ExternalLink size={13} aria-hidden="true" />
                       Live
@@ -163,20 +158,19 @@ export default function Projects() {
                   )}
                   <button
                     type="button"
-                    className="repo-card__link"
-                    onClick={() => setSelected(project)}
+                    className="proj-card__link proj-card__link--accent"
+                    onClick={() => openProject(project)}
                   >
-                    Details
-                    <ArrowUpRight size={14} aria-hidden="true" />
+                    Case Study
+                    <ArrowUpRight size={13} aria-hidden="true" />
                   </button>
                   <a
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="repo-card__link repo-card__link--gh"
-                    aria-label={`View ${project.title} source code on GitHub`}
+                    className="proj-card__link"
                   >
-                    <Github size={14} aria-hidden="true" />
+                    <Github size={13} aria-hidden="true" />
                     Code
                   </a>
                 </div>
@@ -192,13 +186,17 @@ export default function Projects() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="project-modal-title"
-          onClick={() => setSelected(null)}
+          onClick={closeProject}
         >
-          <div className="modal-panel proj-modal" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="modal-panel proj-modal"
+            ref={modalRef}
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="proj-modal__head">
               <div>
-                <span className="repo-card__cat">
-                  {selected.category} · {selected.period}
+                <span className="proj-card__cat">
+                  {selected.category} · {selected.period} · {selected.repoProof}
                 </span>
                 <h3 id="project-modal-title" className="proj-modal__title">
                   {selected.title}
@@ -207,37 +205,64 @@ export default function Projects() {
               <button
                 type="button"
                 className="proj-modal__close"
-                aria-label="Close project details"
-                onClick={() => setSelected(null)}
+                aria-label="Close case study"
+                onClick={closeProject}
               >
-                <X size={18} aria-hidden="true" />
+                <X size={17} aria-hidden="true" />
               </button>
             </div>
 
             <div className="proj-modal__body">
-              <div className="proj-modal__grid">
+              <div className="proj-modal__diagram">
+                <ArchitectureDiagram diagramKey={selected.diagramKey} title={selected.title} />
+              </div>
+
+              <div className="proj-modal__two-col">
                 <div className="proj-modal__box">
                   <h4>Problem</h4>
                   <p>{selected.problem}</p>
                 </div>
                 <div className="proj-modal__box">
-                  <h4>Approach</h4>
-                  <p>{selected.solution}</p>
+                  <h4>Constraints</h4>
+                  <p>{selected.constraints}</p>
                 </div>
               </div>
 
               <div className="proj-modal__section">
-                <h4>Key Engineering Highlights</h4>
+                <h4>Key Engineering Decisions</h4>
+                <div className="proj-modal__decisions">
+                  {selected.decisions.map((decision) => (
+                    <div key={decision.title} className="proj-modal__decision">
+                      <strong>{decision.title}</strong>
+                      <p>
+                        <InlineText text={decision.detail} />
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              <div className="proj-modal__section">
+                <h4>Highlights &amp; Verification</h4>
                 <ul className="proj-modal__list">
                   {selected.points.map((point, idx) => (
-                    <li key={idx}>{point}</li>
+                    <li key={idx}>
+                      <InlineText text={point} />
+                    </li>
                   ))}
                 </ul>
               </div>
 
               <div className="proj-modal__section">
-                <h4>Tech Stack</h4>
-                <div className="repo-card__stack">
+                <h4>Repository Structure</h4>
+                <pre className="proj-modal__tree">
+                  <code>{selected.repoTree.join('\n')}</code>
+                </pre>
+              </div>
+
+              <div className="proj-modal__section">
+                <h4>Stack</h4>
+                <div className="proj-card__stack">
                   {selected.stack.map((tech) => (
                     <span key={tech} className="tag">
                       {tech}
@@ -247,28 +272,27 @@ export default function Projects() {
               </div>
 
               <div className="proj-modal__foot">
-                {selected.demoUrl && (
-                  <a
-                    href={selected.demoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-amber"
-                  >
-                    <ExternalLink size={15} aria-hidden="true" />
-                    Live Demo
-                  </a>
-                )}
                 <a
                   href={selected.link}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-primary"
                 >
-                  <Github size={15} aria-hidden="true" />
-                  View on GitHub
-                  <ArrowUpRight size={15} aria-hidden="true" />
+                  <Github size={14} aria-hidden="true" />
+                  View Source on GitHub
                 </a>
-                <button type="button" className="btn btn-ghost" onClick={() => setSelected(null)}>
+                {selected.demoUrl && (
+                  <a
+                    href={selected.demoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-secondary"
+                  >
+                    <ExternalLink size={14} aria-hidden="true" />
+                    Open Live Demo
+                  </a>
+                )}
+                <button type="button" className="btn btn-ghost" onClick={closeProject}>
                   Close
                 </button>
               </div>

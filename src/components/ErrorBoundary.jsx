@@ -20,13 +20,13 @@ export default class ErrorBoundary extends Component {
             placeItems: 'center',
             padding: '24px',
             textAlign: 'center',
-            background: '#070b14',
-            color: '#eef2f9',
+            background: '#0d0e11',
+            color: '#f2f3f5',
           }}
         >
           <div>
-            <h1 style={{ fontSize: '1.75rem', marginBottom: '12px' }}>Something went wrong.</h1>
-            <p style={{ color: '#a5b4cb', marginBottom: '20px' }}>
+            <h1 style={{ fontSize: '1.5rem', marginBottom: '10px' }}>Something went wrong.</h1>
+            <p style={{ color: '#b0b6c2', marginBottom: '20px', fontSize: '0.95rem' }}>
               Please reload the page to try again.
             </p>
             <button

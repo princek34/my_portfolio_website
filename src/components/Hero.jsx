@@ -1,139 +1,74 @@
-import { useEffect, useRef, useState } from 'react'
-import { ArrowDownToLine, ArrowUpRight, Mail, MapPin, Sparkles } from 'lucide-react'
-import { profile, stats } from '../data.js'
+import { ArrowDownToLine, ArrowRight, Github } from 'lucide-react'
+import { heroSignals, profile } from '../data.js'
 import './Hero.css'
 
-const PORTRAIT_SRC = '/prince_profile_studio.jpg'
-
 export default function Hero({ onNotify }) {
-  const [roleIndex, setRoleIndex] = useState(0)
-  const cardRef = useRef(null)
-
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) return undefined
-    const interval = window.setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % profile.rotatingRoles.length)
-    }, 2800)
-    return () => window.clearInterval(interval)
-  }, [])
-
-  // Real pointer-driven 3D tilt (without overflow:hidden flattening preserve-3d)
-  const handlePointerMove = (event) => {
-    const card = cardRef.current
-    if (!card) return
-    const rect = card.getBoundingClientRect()
-    const px = (event.clientX - rect.left) / rect.width - 0.5
-    const py = (event.clientY - rect.top) / rect.height - 0.5
-    card.style.setProperty('--rx', `${(-py * 8).toFixed(2)}deg`)
-    card.style.setProperty('--ry', `${(px * 10).toFixed(2)}deg`)
-    card.style.setProperty('--mx', `${((px + 0.5) * 100).toFixed(1)}%`)
-    card.style.setProperty('--my', `${((py + 0.5) * 100).toFixed(1)}%`)
-  }
-
-  const handlePointerLeave = () => {
-    const card = cardRef.current
-    if (!card) return
-    card.style.setProperty('--rx', '0deg')
-    card.style.setProperty('--ry', '0deg')
-    card.style.setProperty('--mx', '50%')
-    card.style.setProperty('--my', '30%')
-  }
-
   return (
     <section id="top" className="hero">
-      <div className="container hero__inner">
-        <div className="hero__copy">
-          <div className="hero__status">
-            <span className="hero__status-dot" aria-hidden="true" />
-            <span>{profile.availability}</span>
-            <span className="hero__status-sep" aria-hidden="true">·</span>
-            <span className="hero__status-loc">
-              <MapPin size={12} aria-hidden="true" />
-              {profile.shortLocation}
-            </span>
-          </div>
+      <div className="container">
+        <div className="hero__inner">
+          <div className="hero__copy">
+            <p className="hero__meta">
+              {profile.title} · {profile.shortLocation}
+            </p>
 
-          <h1 className="hero__title">
-            <span className="hero__greeting">Hi, I&apos;m</span>
-            <span className="hero__name">{profile.name}</span>
-            <span className="hero__role-slot" aria-live="off">
-              <span key={roleIndex} className="hero__role">
-                {profile.rotatingRoles[roleIndex]}
-              </span>
-            </span>
-          </h1>
+            <h1 className="hero__name">{profile.name}</h1>
 
-          <p className="hero__tagline">{profile.tagline}</p>
+            <p className="hero__headline">{profile.headline}</p>
 
-          <div className="hero__actions">
-            <a
-              href={profile.resume}
-              download="Prince_Kumar_Resume.pdf"
-              className="btn btn-primary"
-              onClick={() => onNotify?.('Resume download started')}
-            >
-              <ArrowDownToLine size={15} aria-hidden="true" />
-              Download Resume
-            </a>
-            <a href="#projects" className="btn btn-ghost">
-              Explore Projects
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
-            <a href="#contact" className="btn btn-ghost">
-              <Mail size={15} aria-hidden="true" />
-              Contact
-            </a>
-          </div>
+            <p className="hero__tagline">{profile.tagline}</p>
 
-          <dl className="hero__stats">
-            {stats.map((item) => (
-              <div key={item.label} className="hero__stat">
-                <dt>{item.value}</dt>
-                <dd>{item.label}</dd>
-                <span className="hero__stat-sub">{item.sub}</span>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        <div className="hero__portrait-wrap">
-          <div
-            className="portrait-stage"
-            onPointerMove={handlePointerMove}
-            onPointerLeave={handlePointerLeave}
-          >
-            <div className="portrait-glow" aria-hidden="true" />
-            <div className="portrait-card" ref={cardRef}>
-              <div className="portrait-frame">
-                <img
-                  src={PORTRAIT_SRC}
-                  alt="Prince Kumar — Software Engineer specializing in Full Stack and AI/ML"
-                  width="720"
-                  height="960"
-                  fetchPriority="high"
-                  decoding="sync"
-                  className="portrait-img"
-                />
-                <div className="portrait-vignette" aria-hidden="true" />
-                <div className="portrait-sheen" aria-hidden="true" />
-              </div>
-
-              <div className="portrait-badge portrait-badge--bottom">
-                <span className="portrait-badge__dot" aria-hidden="true" />
-                <div>
-                  <strong>Full Stack + AI/ML</strong>
-                  <span>React · FastAPI · XGBoost · Voice AI</span>
-                </div>
-              </div>
-
-              <div className="portrait-badge portrait-badge--top">
-                <Sparkles size={13} aria-hidden="true" />
-                <span>B.Tech AI/ML · 7.84 CGPA</span>
-              </div>
+            <div className="hero__actions">
+              <a href="#work" className="btn btn-primary">
+                View Selected Work
+                <ArrowRight size={15} aria-hidden="true" />
+              </a>
+              <a
+                href={profile.resume}
+                download="Prince_Kumar_Resume.pdf"
+                className="btn btn-secondary"
+                onClick={() => onNotify?.('Resume download started')}
+              >
+                <ArrowDownToLine size={14} aria-hidden="true" />
+                Resume (PDF)
+              </a>
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-ghost"
+              >
+                <Github size={14} aria-hidden="true" />
+                GitHub
+              </a>
             </div>
           </div>
+
+          <figure className="hero__portrait">
+            <div className="hero__frame">
+              <img
+                src="/prince_profile_studio.jpg"
+                alt="Prince Kumar, Software Engineer"
+                width="720"
+                height="960"
+                decoding="sync"
+              />
+            </div>
+            <figcaption className="hero__caption">
+              {profile.availability}
+            </figcaption>
+          </figure>
         </div>
+
+        <ul className="hero__signals" aria-label="Verified engineering highlights">
+          {heroSignals.map((item) => (
+            <li key={item.label} className="hero__signal">
+              <strong>{item.value}</strong>
+              <span className="hero__signal-label">{item.label}</span>
+              <span className="hero__signal-detail">{item.detail}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

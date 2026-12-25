@@ -1,113 +1,103 @@
 // src/data.js
-// Single source of truth for portfolio content — synced with Prince_Kumar_Resume_Final (1).pdf (Dec 2026)
-// and live GitHub repositories (github.com/princek34).
-// Note: Sensitive official documents (marksheets/DMCs) and phone numbers are intentionally kept
-// out of public HTML/JS source for privacy; full contact details live inside the downloadable PDF.
+// Single source of truth for portfolio content.
+// Every project, file path, test count, and architectural claim below is verified
+// against live repositories under github.com/princek34.
+// Sensitive documents (marksheets/DMCs) and phone numbers are intentionally omitted.
 
 export const profile = {
   name: 'Prince Kumar',
   shortName: 'prince.kumar',
-  role: 'Software Engineer — Full Stack & AI/ML',
-  rotatingRoles: [
-    'Software Engineer',
-    'AI/ML & GenAI Builder',
-    'Full-Stack MERN Developer',
-    'Voice & Agentic AI Engineer',
-  ],
+  title: 'Software Engineer',
   location: 'Patna, Bihar (Studying in Ludhiana, Punjab)',
   shortLocation: 'Patna · Ludhiana, IN',
   origin: 'Vaishali, Bihar',
   email: 'princek07194@gmail.com',
-  // Optional: paste your Formspree or Web3Forms endpoint here to send real emails directly
+  siteUrl: 'https://my-portfolio-website-six-teal.vercel.app',
+  // Set a Formspree / Web3Forms endpoint here for direct server-side submissions.
+  // When empty, the contact form honestly opens the visitor's email client with the draft.
   contactEndpoint: '',
   linkedin: 'https://linkedin.com/in/prince-kumar-0a24862b3',
   github: 'https://github.com/princek34',
   leetcode: 'https://leetcode.com/u/Princek56',
   hackerrank: 'https://www.hackerrank.com/profile/princek07194',
   resume: '/Prince_Kumar_Resume.pdf',
-  availability: 'Open to Entry-Level SDE & AI/ML Roles',
+  availability: 'Open to Software Engineering internships & entry-level roles',
+  headline: 'I build backend services, full-stack web apps, and applied ML systems.',
   tagline:
-    'Computer Science (AI/ML) undergraduate who takes models all the way to working software — building REST APIs, React.js interfaces, voice AI agents, and explainable ML systems.',
+    'Computer Science (AI/ML) undergraduate focused on clean API architecture, relational & document data modeling, testing, and taking ML models all the way into working software.',
   summary:
-    'Skilled in Python, Java, C++, and JavaScript with a strong foundation in Data Structures, Algorithms, and OOP. I love shipping end-to-end systems where backend engineering, crisp UI design, and trustworthy AI come together.',
+    'I approach software from the system boundary inward: well-typed schemas, explicit error handling, clear separation between routes, services, and storage, and practical automated tests. My primary stack spans Python (FastAPI, Flask), JavaScript/Node.js (Express, React), and SQL/MongoDB.',
   aboutExtended:
-    'From a 48-class TreeSHAP climate engine and dual-model ViT/ResNet waste classifier to Voyager AI — a real-time voice-first travel agent — I focus on software that is practical, measurable, and built to ship.',
+    'My AI/ML background is a differentiator rather than the whole story — I care equally about request validation, caching, role-based access control, WebSocket streaming, and keeping deployment simple with Docker and Vite.',
 }
 
-export const stats = [
-  { value: '7.84', label: 'CGPA', sub: 'B.Tech AI/ML · 6th Sem' },
-  { value: '50+', label: 'DSA Solved', sub: 'LeetCode · HackerRank' },
-  { value: '4+', label: 'Hackathons', sub: 'incl. Smart India' },
-  { value: '6', label: 'Certifications', sub: 'HackerRank · AICTE' },
+export const heroSignals = [
+  {
+    value: '21 test files',
+    label: 'Automated pytest suite',
+    detail: 'Travel-Voice-AI-Agent backend',
+  },
+  {
+    value: '6 shipped repos',
+    label: 'Verified full-stack & API code',
+    detail: 'FastAPI · Express · Flask · React',
+  },
+  {
+    value: '2 live demos',
+    label: 'Publicly deployed apps',
+    detail: 'Vercel + open-source backends',
+  },
 ]
 
 export const achievements = [
   {
+    title: 'HackerRank Software Engineer Intern Certified',
+    detail: 'Cleared the role-based assessment covering JavaScript, DSA, and SQL (Dec 2026).',
+  },
+  {
+    title: '4+ Hackathons (incl. Smart India Hackathon)',
+    detail: 'Built and presented working full-stack and ML prototypes under tight time constraints.',
+  },
+  {
     title: '50+ DSA Problems Solved',
-    detail: 'Consistent practice across arrays, trees, graphs, and SQL on LeetCode & HackerRank.',
-  },
-  {
-    title: '4+ Hackathons Participated',
-    detail: 'Including Smart India Hackathon — shipping rapid full-stack & AI prototypes under deadlines.',
-  },
-  {
-    title: 'HackerRank Role-Based Certified',
-    detail: 'Cleared the Software Engineer Intern certification (JavaScript, DSA & SQL, Dec 2026).',
+    detail: 'Consistent practice across arrays, linked lists, trees, graphs, and SQL on LeetCode & HackerRank.',
   },
 ]
 
 export const skills = [
   {
     category: 'languages',
-    label: 'Programming Languages',
-    accent: 'cyan',
-    items: ['Java', 'Python', 'C++', 'JavaScript (ES6+)', 'TypeScript', 'C', 'SQL'],
-  },
-  {
-    category: 'frontend',
-    label: 'Frontend',
-    accent: 'amber',
-    items: ['React.js', 'HTML5', 'CSS3', 'Tailwind CSS', 'Responsive Web Design'],
+    label: 'Languages',
+    items: ['Python', 'JavaScript (ES6+)', 'TypeScript', 'Java', 'C++', 'SQL', 'C'],
   },
   {
     category: 'backend',
     label: 'Backend & APIs',
-    accent: 'amber',
-    items: ['Node.js', 'Express.js', 'FastAPI', 'Flask', 'Django', 'REST APIs', 'Microservices'],
+    items: ['FastAPI', 'Node.js', 'Express.js', 'Flask', 'Django', 'REST APIs', 'WebSockets', 'Pydantic v2'],
+  },
+  {
+    category: 'frontend',
+    label: 'Frontend',
+    items: ['React.js', 'Vite', 'HTML5', 'CSS3', 'Tailwind CSS', 'Recharts', 'Responsive UI'],
+  },
+  {
+    category: 'data',
+    label: 'Databases & ORMs',
+    items: ['MySQL', 'PostgreSQL', 'MongoDB', 'SQLite', 'Sequelize ORM', 'Mongoose'],
   },
   {
     category: 'ml',
-    label: 'Machine Learning',
-    accent: 'cyan',
-    items: ['PyTorch', 'TensorFlow', 'Scikit-learn', 'XGBoost', 'Random Forest', 'NumPy', 'Pandas', 'Matplotlib'],
+    label: 'Applied ML & AI',
+    items: ['PyTorch', 'XGBoost', 'TreeSHAP', 'Scikit-learn', 'ResNet50 / ViT', 'LLM Tool Calling', 'Prompt Guardrails'],
   },
   {
-    category: 'ai',
-    label: 'AI Specialisations',
-    accent: 'cyan',
-    items: ['Deep Learning', 'Computer Vision (ViT, ResNet)', 'Explainable AI (SHAP)', 'Generative AI', 'LLMs & Agentic AI', 'RAG (concepts)'],
-  },
-  {
-    category: 'databases',
-    label: 'Databases, Tools & CS',
-    accent: 'amber',
-    items: ['MongoDB', 'PostgreSQL', 'MySQL', 'SQLite', 'MERN Stack', 'DSA & OOP', 'Git & GitHub', 'Docker', 'Postman', 'Streamlit', 'Unit Testing', 'Agile/Scrum'],
+    category: 'practices',
+    label: 'Engineering & Tooling',
+    items: ['Git & GitHub', 'Docker', 'pytest', 'JWT & RBAC', 'Input Validation', 'Postman', 'OOP & DSA', 'Agile / Scrum'],
   },
 ]
 
 export const experience = [
-  {
-    id: 'quantum-walmart',
-    org: 'Quantum & Walmart',
-    role: 'Software Engineering Virtual Internships',
-    type: 'Certification-Based',
-    start: 'Aug 2026',
-    end: 'Aug 2026',
-    branch: 'swe-virtual',
-    points: [
-      'Completed 2 virtual internship programmes covering real-world development tasks, engineering scenarios, and code quality.',
-    ],
-  },
   {
     id: 'optimoshell',
     org: 'Optimoshell Global Pvt. Ltd.',
@@ -115,10 +105,20 @@ export const experience = [
     type: 'Internship',
     start: 'Aug 2026',
     end: 'Oct 2026',
-    branch: 'tech-support',
     points: [
-      'Resolved live user queries over chat across a 3-month internship, guiding users through research services and workflows.',
-      'Documented recurring issues and escalated complex cases cleanly with internal teams.',
+      'Resolved live technical and research-workflow queries over chat throughout a 3-month internship.',
+      'Documented recurring failure patterns and wrote clear escalations for internal engineering and ops teams.',
+    ],
+  },
+  {
+    id: 'quantum-walmart',
+    org: 'Quantum & Walmart',
+    role: 'Software Engineering Virtual Internships',
+    type: 'Certification-Based',
+    start: 'Aug 2026',
+    end: 'Aug 2026',
+    points: [
+      'Completed 2 virtual engineering programmes focused on structured development tasks, system scenarios, and code quality.',
     ],
   },
   {
@@ -128,10 +128,9 @@ export const experience = [
     type: 'Training',
     start: 'May 2025',
     end: 'Jul 2025',
-    branch: 'core-cs',
     points: [
-      'Programmed 5 core data structures (arrays, linked lists, stacks, queues, trees) during 3 months of intensive training.',
-      'Created an end-to-end Student Management System applying object-oriented programming (OOP) principles.',
+      'Implemented 5 core data structures from scratch in C++ (arrays, linked lists, stacks, queues, trees).',
+      'Built an end-to-end Student Management System applying encapsulation, inheritance, and modular OOP design.',
     ],
   },
 ]
@@ -140,179 +139,274 @@ export const projects = [
   {
     id: 'travel-voice-ai',
     name: 'Travel-Voice-AI-Agent',
-    title: 'Voyager AI — Voice-First Travel AI Agent',
-    category: 'AI / ML',
+    title: 'Voyager AI — Layered FastAPI & Voice WebSocket Backend',
+    category: 'Systems & API',
     featured: true,
     period: 'Dec 2026',
-    stack: ['Python', 'FastAPI', 'React 19', 'TypeScript', 'Tailwind CSS', 'Docker', 'LLMs'],
+    diagramKey: 'voyager',
+    repoProof: '185 files · 21 pytest suites · WebSocket + REST · Docker',
+    stack: ['Python', 'FastAPI', 'WebSockets', 'React', 'TypeScript', 'Docker', 'pytest'],
     description:
-      'Voice-first autonomous AI travel concierge turning natural spoken commands into rich, modifiable itineraries with live data, temple darshan routes, and free langar guides.',
+      'Voice-first travel assistant backed by a layered FastAPI architecture: clean repository/service separation, provider factory for LLMs (Gemini, OpenAI, Mock), 8 modular tools, and 21 pytest files.',
     problem:
-      'Planning multi-stop trips across cluttered booking apps is tedious, slow, and hard to use hands-free on mobile.',
-    solution:
-      'Engineered an interruptible speech-to-text & TTS pipeline paired with a multi-tool agent orchestration backend (FastAPI) and a reactive React 19 + TypeScript UI.',
-    points: [
-      'Implemented sub-second speech recognition with barge-in interruptibility and concise spoken responses (≤ 40 words).',
-      'Built a sound-reactive ambient visualizer alongside rich visual itinerary cards and 60+ curated landmark photos.',
-      'Orchestrated 7 standardized travel tools (weather, pilgrimage darshan routes, 24/7 langar guides, trust stays, and more).',
+      'Conversational apps often tangle prompt logic, HTTP routes, external APIs, and database queries into one fragile script that breaks when providers rate-limit or change.',
+    constraints:
+      'Had to support low-latency voice turn-taking over WebSockets, deterministic local testing without paid API keys, and pluggable external travel tools.',
+    decisions: [
+      {
+        title: 'Provider factory + mock adapter',
+        detail: 'Abstracted LLM and tool integrations behind `base.py` and `factory.py` with `mock.py` implementations so 21 test files run fast offline without leaking API costs.',
+      },
+      {
+        title: 'Layered API → Service → Repository pattern',
+        detail: 'Separated `api/v1/endpoints`, `services/`, `repositories/`, `schemas/`, and `models/` so business rules and trip persistence stay decoupled from FastAPI routes.',
+      },
+      {
+        title: 'Dedicated WebSocket voice route + tool registry',
+        detail: 'Isolated streaming audio/turns in `api/ws/voice_ws.py` while registering 8 typed tool modules (`flight`, `hotel`, `weather`, `maps`, `currency`, `destination`, `itinerary`, `rag`).',
+      },
     ],
-    metrics: [
-      { label: 'Interface', value: 'Voice AI' },
-      { label: 'Tools', value: '7 Agent' },
-      { label: 'Stack', value: 'FastAPI+R19' },
+    repoTree: [
+      'backend/app/api/v1/endpoints/  (auth, chat, health, itineraries, tools, trips)',
+      'backend/app/api/ws/voice_ws.py (real-time WebSocket turn handling)',
+      'backend/app/agents/providers/  (base, factory, gemini, openai, mock)',
+      'backend/app/tools/             (registry + 8 modular tools + live/mock providers)',
+      'backend/app/repositories/      (user, trip, conversation repositories)',
+      'backend/tests/                 (21 pytest modules incl. P0 regression tests)',
+    ],
+    points: [
+      'Structured the backend into explicit API, Service, Repository, Schema, and Model layers with Dockerfiles for reproducible runs.',
+      'Built an abstract provider factory supporting Gemini, OpenAI, and deterministic Mock providers for CI-friendly testing.',
+      'Covered auth, orchestrator, intent routing, streaming history, P0 regressions, and all 8 tool modules across 21 pytest files.',
     ],
     link: 'https://github.com/princek34/Travel-Voice-AI-Agent',
     demoUrl: 'https://travel-voice-ai-agent.vercel.app',
     lang: 'Python',
-    langColor: '#5eead4',
-    theme: 'voice',
+  },
+  {
+    id: 'roxiler-store-ratings',
+    name: 'Roxiler-Coding-challenge-',
+    title: 'Store Ratings Platform — Full-Stack RBAC & SQL System',
+    category: 'Full Stack',
+    featured: true,
+    period: 'Aug 2026',
+    diagramKey: 'roxiler',
+    repoProof: '62 files · 3-role RBAC · Sequelize ORM · JWT + validators',
+    stack: ['React', 'Node.js', 'Express.js', 'Sequelize ORM', 'MySQL / PostgreSQL', 'JWT', 'bcrypt'],
+    description:
+      'Role-based full-stack rating platform with System Admin, Normal User, and Store Owner portals, strict frontend/backend validation, SQL aggregations, seed scripts, and automated API tests.',
+    problem:
+      'Multi-role apps easily drift into inconsistent permissions, unvalidated payloads, and duplicated SQL rating calculations across dashboards.',
+    constraints:
+      'Needed strict field rules (name length, RFC 5322 email, password complexity, 1–5 integer ratings) enforced identically on both client and server.',
+    decisions: [
+      {
+        title: 'Layered Express architecture + central error middleware',
+        detail: 'Split `routes/`, `controllers/`, `models/`, `middlewares/auth.js`, `middlewares/errorHandler.js`, and `utils/validators.js` for predictable HTTP responses and clean debugging.',
+      },
+      {
+        title: 'Server-enforced RBAC with JWT & bcrypt',
+        detail: 'Protected Admin, Store Owner, and User routes at both API middleware and React `ProtectedRoute` layers so UI hiding is never the sole security boundary.',
+      },
+      {
+        title: 'Repeatable seeding & API smoke testing',
+        detail: 'Included `utils/seed.js` and `utils/testApi.js` to bootstrap realistic users/stores/ratings and verify endpoint contracts after schema or controller changes.',
+      },
+    ],
+    repoTree: [
+      'backend/src/controllers/  (admin, auth, rating, store)',
+      'backend/src/middlewares/  (auth.js, errorHandler.js)',
+      'backend/src/models/       (User, Store, Rating via Sequelize)',
+      'backend/src/routes/       (admin, auth, rating, store, index)',
+      'backend/src/utils/        (seed.js, testApi.js, validators.js)',
+      'frontend/src/pages/       (Login, Signup, Admin modals, Owner & User views)',
+    ],
+    points: [
+      'Built separate dashboards for System Admin (CRUD, filters, sorting, aggregates), Normal Users (discovery & rating upsert), and Store Owners (rating analytics).',
+      'Synchronized validation constraints across React forms, `express-validator`, and Sequelize models to reject malformed input consistently.',
+      'Designed SQL schema compatible with MySQL 8 and PostgreSQL with bcrypt password hashing and stateless JWT auth.',
+    ],
+    link: 'https://github.com/princek34/Roxiler-Coding-challenge-',
+    lang: 'JavaScript',
   },
   {
     id: 'climate',
     name: 'XAI-regional-climate-change-prediction',
-    title: 'RegionalClimate XAI — Climate Impact Prediction',
-    category: 'AI / ML',
+    title: 'RegionalClimate XAI — Flask Blueprint API & Calibrated ML',
+    category: 'Applied ML',
     featured: true,
-    period: '2026',
-    stack: ['Python', 'XGBoost', 'TreeSHAP', 'Flask', 'SQLite', 'React 18', 'Open-Meteo'],
+    period: 'Sep 2026',
+    diagramKey: 'climate',
+    repoProof: '57 files · Flask Blueprints · SQLite cache · TreeSHAP',
+    stack: ['Python', 'Flask', 'XGBoost', 'TreeSHAP', 'SQLite', 'React 18', 'Open-Meteo'],
     description:
-      'Explainable 48-class XGBoost classifier on 30 features with TreeSHAP attribution, physics-guided calibration, live Open-Meteo data, and a React 18 dashboard.',
+      'End-to-end explainable forecasting system wrapping a 48-class XGBoost model and TreeSHAP attribution behind modular Flask blueprints, SQLite caching, physics-guided calibration, and a React 18 UI.',
     problem:
-      'Standard black-box weather/climate predictions hide which atmospheric features actually drove each regional forecast.',
-    solution:
-      'Combined a calibrated 48-class XGBoost model with TreeSHAP explanations, a cached Flask REST API, and an interactive React 18 frontend showing 24-hour trends.',
-    points: [
-      'Engineered an explainable 48-class XGBoost classifier on 30 features with per-prediction TreeSHAP attribution.',
-      'Added location-aware modelling, physics-guided calibration, and live Open-Meteo atmospheric telemetry.',
-      'Delivered a Flask REST API with SQLite caching and a React 18 dashboard featuring 24-hour trend visualizations.',
+      'Raw weather classifiers act as opaque black boxes and repeatedly hit external weather APIs on identical region lookups.',
+    constraints:
+      'Had to expose both class predictions and per-feature explanations cleanly over REST while keeping latency reasonable for interactive dashboard exploration.',
+    decisions: [
+      {
+        title: 'Modular Flask Blueprints + Service Layer',
+        detail: 'Separated `routes/` (`prediction`, `model_info`, `regions`) from `services/` (`model_loader`, `prediction_calibration`, `shap_service`, `region_weather_store`) so inference stays testable.',
+      },
+      {
+        title: 'SQLite caching for regional telemetry',
+        detail: 'Persisted fetched Open-Meteo regional records inside `region_weather.db` via `region_weather_store.py` to reduce redundant external API calls.',
+      },
+      {
+        title: 'Physics-guided calibration layer',
+        detail: 'Added `prediction_calibration.py` downstream of raw model outputs to keep regional predictions grounded against atmospheric constraints.',
+      },
     ],
-    metrics: [
-      { label: 'Classes', value: '48-Class' },
-      { label: 'Features', value: '30 Vec' },
-      { label: 'XAI Engine', value: 'TreeSHAP' },
+    repoTree: [
+      'backend/app.py                            (Flask factory + blueprint registration)',
+      'backend/routes/                           (prediction.py, model_info.py, regions.py)',
+      'backend/services/model_loader.py          (serialized model lifecycle)',
+      'backend/services/prediction_calibration.py (post-inference calibration)',
+      'backend/services/shap_service.py          (TreeSHAP feature attribution)',
+      'backend/services/region_weather_store.py  (SQLite telemetry store)',
+    ],
+    points: [
+      'Integrated a 48-class XGBoost classifier on 30 engineered features with TreeSHAP attribution served via `/api` Flask blueprints.',
+      'Added location-aware preprocessing (`feature_engineering.py`, `region_service.py`) and SQLite caching for Open-Meteo data.',
+      'Connected a React 18 dashboard displaying class probabilities, regional comparisons, and 24-hour trends.',
     ],
     link: 'https://github.com/princek34/XAI-regional-climate-change-prediction',
     demoUrl: 'https://frontend-seven-liard-zyfspo8min.vercel.app',
     lang: 'Python',
-    langColor: '#5eead4',
-    theme: 'climate',
   },
   {
     id: 'waste-classification',
     name: 'waste-classification-VIT',
-    title: 'Dual-Model Waste Classification (ResNet50 + ViT)',
-    category: 'AI / ML',
-    featured: true,
-    period: '2026',
-    stack: ['Python', 'PyTorch', 'ResNet50', 'ViT', 'FastAPI', 'Express', 'MongoDB', 'React'],
+    title: 'Dual-Model Waste Classifier — 3-Service CV Pipeline',
+    category: 'Applied ML',
+    featured: false,
+    period: 'Oct 2026',
+    diagramKey: 'waste',
+    repoProof: '3-service split · ResNet50 (95.99%) · ViT (95.18%) · 1,473 test imgs',
+    stack: ['React 19', 'Node.js', 'Express 5', 'MongoDB', 'FastAPI', 'PyTorch', 'ResNet50 / ViT'],
     description:
-      'Full-stack computer vision app comparing ResNet50 (95.99% accuracy) and Vision Transformer (95.18%) side-by-side to classify e-waste, metal, organic, and plastic.',
+      'Three-tier computer vision application isolating PyTorch inference in FastAPI while Node/Express handles 5 MB multipart uploads, verdict selection, and MongoDB Atlas prediction history.',
     problem:
-      'Improper waste sorting contaminates recycling streams, and single-model classifiers rarely expose confidence or model agreement.',
-    solution:
-      'Fine-tuned both ResNet50 and ViT with transfer learning, serving both via FastAPI with Node/Express + MongoDB Atlas history and a Recharts analytics dashboard.',
-    points: [
-      'Achieved 95.99% test accuracy (0.9611 Macro F1) on ResNet50 and 95.18% on ViT across 1,473 held-out images.',
-      'Built dual-model inference where the higher-confidence verdict wins and surfaces agreement status.',
-      'Delivered drag-and-drop uploads, recycling guidance, MongoDB prediction history, and a Recharts analytics dashboard.',
+      'Running heavy PyTorch models directly inside a web API server blocks event loops, couples ML dependencies with CRUD code, and obscures model disagreements.',
+    constraints:
+      'Serve both a CNN (ResNet50) and Vision Transformer (ViT-B/16) side-by-side per image, cap upload size safely, and track model agreement over time.',
+    decisions: [
+      {
+        title: 'Decoupled Express gateway + FastAPI ML worker',
+        detail: 'Express 5 validates multipart uploads in memory (`multer`, 5 MB limit), forwards blobs to FastAPI (`:8000/predict`), stores results in MongoDB, and keeps Python ML deps completely isolated.',
+      },
+      {
+        title: 'Dual-model confidence verdict & agreement tracking',
+        detail: 'Comparing ResNet50 and ViT-B/16 side-by-side surfaces disagreement cases instead of silently trusting a single model.',
+      },
     ],
-    metrics: [
-      { label: 'ResNet50', value: '95.99%' },
-      { label: 'ViT Acc', value: '95.18%' },
-      { label: 'Test Set', value: '1,473 Img' },
+    repoTree: [
+      'client/src/App.jsx           (React 19 + Recharts dashboard & upload UI)',
+      'server/index.js              (Express 5 gateway, 5 MB Multer limit, proxy)',
+      'server/models/Prediction.js  (Mongoose prediction history schema)',
+      'ml-service/main.py           (FastAPI PyTorch inference service)',
+      'ml-service/classes.json      (ewaste, metal, organic, plastic)',
+      'ml-service/resnet50_best.pth (trained ResNet50 weights)',
+    ],
+    points: [
+      'Fine-tuned ResNet50 (95.99% accuracy, 0.9611 Macro F1) and ViT-B/16 (95.18%, 0.9531 Macro F1) across 1,473 held-out test images.',
+      'Built an Express 5 gateway handling upload limits, forwarding to FastAPI, and persisting filterable prediction history in MongoDB Atlas.',
+      'Visualized class distribution, per-model confidence, and model agreement rate with Recharts.',
     ],
     link: 'https://github.com/princek34/waste-classification-VIT',
-    lang: 'Python',
-    langColor: '#5eead4',
-    theme: 'waste',
-  },
-  {
-    id: 'quickdesk',
-    name: 'QuickDesk_Appss',
-    title: 'QuickDesk — Issue & Task Management',
-    category: 'Full Stack',
-    featured: false,
-    period: '2025',
-    stack: ['React.js', 'Node.js', 'Express.js', 'MongoDB'],
-    description:
-      'Full-stack MERN application with user authentication for logging, assigning, and triaging team issues through a board-style workflow.',
-    problem:
-      'Small teams need fast issue tracking and clear status triage without heavy enterprise bloat.',
-    solution:
-      'Built authenticated REST endpoints in Node.js/Express backed by MongoDB and a responsive React board interface.',
-    points: [
-      'Developed full-stack MERN architecture with user authentication for tracking team issues.',
-      'Designed REST endpoints and a board-style workflow to create, assign, and triage issues smoothly.',
-      'Modeled MongoDB collections for responsive filtering and status updates.',
-    ],
-    metrics: [
-      { label: 'Stack', value: 'MERN' },
-      { label: 'Auth', value: 'Secured' },
-      { label: 'Workflow', value: 'Board UI' },
-    ],
-    link: 'https://github.com/princek34/QuickDesk_Appss',
     lang: 'JavaScript',
-    langColor: '#ffb454',
-    theme: 'quickdesk',
   },
   {
     id: 'aivi-security',
     name: 'aivi-security-ai-suite',
-    title: 'AIVI Campus OS & Hack My Website',
-    category: 'Data & Cloud',
+    title: 'AIVI Campus OS & Hack My Website — Contracts & Security',
+    category: 'Systems & API',
     featured: false,
-    period: '2026',
-    stack: ['Python', 'FastAPI', 'Pydantic v2', 'Gemini', 'Security Auditing'],
+    period: 'Sep 2026',
+    diagramKey: 'aivi',
+    repoProof: 'Pydantic v2 contracts · Prompt-injection defense · pytest suite',
+    stack: ['Python', 'FastAPI', 'Pydantic v2', 'Gemini API', 'pytest', 'HTTP Auditing'],
     description:
-      'Dual enterprise AI suite: an injection-resistant resume/placement engine (AIVI Campus OS) and an autonomous web security header, cookie & CORS auditor.',
+      'Dual Python suite enforcing strict Pydantic v2 JSON schemas, adversarial prompt-injection defenses, OCR legibility gating, and non-destructive HTTP security header, cookie, and CORS auditing.',
     problem:
-      'AI placement parsers break on messy PDFs or prompt injections, while small web apps frequently ship misconfigured security headers.',
-    solution:
-      'Engineered strict Pydantic v2 JSON-only contracts, OCR legibility gating, Hinglish normalization, and non-destructive HTTP security audits with executive debriefs.',
-    points: [
-      'Built AIVI Campus OS with Pydantic v2 schema guarantees, OCR gating, and adversarial prompt-injection scanning.',
-      'Built Hack My Website to audit security headers, cookie flags, and CORS policies non-destructively.',
-      'Exposed both systems cleanly through FastAPI REST endpoints and a standalone CLI evaluation runner.',
+      'Unvalidated LLM pipelines hallucinate on empty scanned PDFs and fall for prompt injections inside user resumes; small web apps routinely ship weak headers and permissive CORS.',
+    constraints:
+      'Must guarantee structured outputs, fail cleanly without an API key via deterministic fallback, and run non-destructive HTTP probes only.',
+    decisions: [
+      {
+        title: 'Control-plane vs. data-plane isolation',
+        detail: 'Wrapped untrusted candidate input inside structural delimiters alongside pre-LLM heuristic scanning before any Gemini prompt executes.',
+      },
+      {
+        title: 'Strict Pydantic v2 schemas + offline fallback',
+        detail: 'Typed every response (`ResumeMatchResult`, `Finding`, `AuditReport`) and provided deterministic offline evaluation so tests run without external network calls.',
+      },
     ],
-    metrics: [
-      { label: 'Modules', value: '2 Suites' },
-      { label: 'Contracts', value: 'Pydantic v2' },
-      { label: 'Focus', value: 'AI + Sec' },
+    repoTree: [
+      'aivi_campus_os/        (models, preprocessor, matcher, api, cli)',
+      'hack_my_website/       (models, scanner, ai_analyzer, reporter, cli)',
+      'reports/               (adversarial stress test & prompt architecture docs)',
+      'tests/                 (test_aivi_campus.py, test_hack_my_website.py)',
+      'run_suite.py           (interactive CLI runner)',
+    ],
+    points: [
+      'Engineered OCR density gating, Hinglish normalization, and jittered exponential backoff for rate-limited API calls.',
+      'Built non-destructive HTTP scanner auditing HSTS, CSP, X-Frame-Options, cookie flags (`Secure`, `HttpOnly`, `SameSite`), and CORS reflection.',
+      'Backed both packages with unit tests (`pytest`) and standalone Markdown/JSON/terminal reporters.',
     ],
     link: 'https://github.com/princek34/aivi-security-ai-suite',
     lang: 'Python',
-    langColor: '#5eead4',
-    theme: 'security',
   },
   {
-    id: 'collab-workspace',
-    name: 'realtime-collab-workspace',
-    title: 'Real-Time Collaborative Workspace',
+    id: 'quickdesk',
+    name: 'QuickDesk_Appss',
+    title: 'QuickDesk — Role-Based Issue & Ticket Tracker',
     category: 'Full Stack',
     featured: false,
-    period: '2026',
-    stack: ['React', 'TypeScript', 'Node.js', 'Yjs CRDT', 'Tiptap', 'PostgreSQL', 'Prisma', 'Redis', 'Docker'],
+    period: 'Aug 2025',
+    diagramKey: 'quickdesk',
+    repoProof: '43 files · MERN · Admin / Agent / User views · JWT middleware',
+    stack: ['React', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'JWT'],
     description:
-      'Multiplayer collaborative workspace featuring live cursors, inline comments, version history, and role-based permissions powered by CRDT sync.',
+      'Full-stack MERN support ticketing app separating Admin, Support Agent, and End-User workflows with authenticated routes, role middleware, and unassigned/assigned ticket queues.',
     problem:
-      'Simultaneous document editing without conflicts requires careful synchronization, presence state, and reliable persistence.',
-    solution:
-      'Combined Yjs CRDTs and Tiptap over WebSockets with Redis pub/sub, PostgreSQL + Prisma persistence, and Dockerized local orchestration.',
+      'Teams tracking support tickets over chat lose ownership, status visibility, and separation between agent triage and admin user management.',
+    constraints:
+      'Separate permissions cleanly across 3 user roles with straightforward queue views (`All`, `My Tickets`, `Unassigned`).',
+    decisions: [
+      {
+        title: 'Dedicated Express auth & role middleware',
+        detail: 'Centralized JWT verification and role checks in `middleware/auth.js` and `middleware/roleMiddleware.js` protecting admin and agent ticket endpoints.',
+      },
+      {
+        title: 'Queue-based React route structure',
+        detail: 'Split dashboards (`AdminDashboard`, `AgentDashboard`, `UserDashboard`) behind `PrivateRoute.jsx` so each role lands directly on its operational queue.',
+      },
+    ],
+    repoTree: [
+      'quickdesk-backend/controllers/  (admin, auth, ticket)',
+      'quickdesk-backend/middleware/   (auth.js, roleMiddleware.js)',
+      'quickdesk-backend/models/       (User.js, Ticket.js)',
+      'quickdesk-backend/routes/       (authRoutes.js, ticketRoutes.js)',
+      'quickDesk-Frontend/src/pages/   (Admin, Agent queues, User, CreateTicket)',
+    ],
     points: [
-      'Implemented conflict-free real-time editing with Yjs CRDTs, Tiptap, and live multiplayer cursor presence.',
-      'Added inline comments, document version history, and role-based access control (RBAC).',
-      'Backed sync and persistence with PostgreSQL, Prisma ORM, Redis, and Docker.',
+      'Implemented JWT authentication, role middleware, and Mongoose models for ticket creation, assignment, and status lifecycle.',
+      'Built React role-specific dashboards with Axios API integration and `AuthContext` session state.',
     ],
-    metrics: [
-      { label: 'Sync', value: 'Yjs CRDT' },
-      { label: 'Database', value: 'PG+Redis' },
-      { label: 'Access', value: 'RBAC' },
-    ],
-    link: 'https://github.com/princek34/realtime-collab-workspace',
-    lang: 'TypeScript',
-    langColor: '#ffb454',
-    theme: 'collab',
+    link: 'https://github.com/princek34/QuickDesk_Appss',
+    lang: 'JavaScript',
   },
+]
+
+// Architecture showcase pulls straight from the verified flagship case studies
+export const architectureSpotlightIds = [
+  'travel-voice-ai',
+  'roxiler-store-ratings',
+  'waste-classification',
+  'climate',
 ]
 
 export const certificates = [
@@ -335,14 +429,14 @@ export const certificates = [
     name: 'MERN Stack Virtual Internship',
     code: null,
     issuer: 'AICTE EduSkills',
-    date: 'Virtual Internship',
+    date: 'Virtual',
   },
   {
     id: 'google-aiml',
     name: 'Google AI/ML Virtual Internship',
     code: null,
     issuer: 'AICTE EduSkills',
-    date: 'Virtual Internship',
+    date: 'Virtual',
   },
   {
     id: 'gen-ai',
@@ -364,68 +458,28 @@ export const education = [
   {
     id: 'ggi',
     school: 'Gulzar Group of Institutions',
-    degree: 'B.Tech. Computer Science Engineering (AI/ML)',
+    degree: 'B.Tech. CSE (AI/ML)',
     location: 'Ludhiana, Punjab',
     period: '2023 — 2027',
-    detail: 'CGPA: 7.84 / 10 (till 6th sem)',
-    note: 'Core coursework in Machine Learning, DSA, OOP, Databases & Full-Stack Engineering.',
+    detail: 'CGPA 7.84 / 10 (6th sem)',
+    note: 'Coursework: DSA, OOP, DBMS, Machine Learning, Full-Stack Engineering.',
   },
   {
     id: 'sss-12',
-    school: 'Sambhupur Kori Senior Secondary School',
+    school: 'Sambhupur Kori Sr. Secondary School',
     degree: 'Senior Secondary (12th — Science)',
     location: 'Vaishali, Bihar',
     period: '2021 — 2023',
     detail: '82.4%',
-    note: 'Science stream focus in Physics, Chemistry, and Mathematics.',
+    note: 'Physics, Chemistry, and Mathematics.',
   },
   {
     id: 'sss-10',
-    school: 'Bihar School Examination Board (BSEB)',
+    school: 'Bihar School Examination Board',
     degree: 'Secondary School (10th)',
     location: 'Vaishali, Bihar',
     period: '2021',
     detail: '91.2%',
-    note: 'Academic transcripts available privately upon recruiter request.',
-  },
-]
-
-// Interactive client-side SHAP explainability demo inspired by RegionalClimate XAI.
-export const shapScenarios = [
-  {
-    id: 'industrial',
-    label: 'High-Emission Metro',
-    baseline: 1.15,
-    features: [
-      { name: 'CO₂ Concentration (ppm)', value: '428 ppm', impact: 0.68 },
-      { name: 'Urban Heat Index', value: '+1.9°C', impact: 0.42 },
-      { name: 'Industrial Aerosol Offset', value: 'High', impact: -0.19 },
-      { name: 'Green Cover Ratio', value: '11%', impact: 0.24 },
-      { name: 'Coastal Humidity Buffer', value: 'Low', impact: 0.08 },
-    ],
-  },
-  {
-    id: 'coastal',
-    label: 'Coastal Basin',
-    baseline: 1.15,
-    features: [
-      { name: 'CO₂ Concentration (ppm)', value: '418 ppm', impact: 0.51 },
-      { name: 'Sea-Surface Anomaly', value: '+1.4°C', impact: 0.39 },
-      { name: 'Marine Wind Cooling', value: 'Strong', impact: -0.34 },
-      { name: 'Humidity & Cloud Cover', value: '78%', impact: -0.14 },
-      { name: 'Estuary Land Use', value: 'Moderate', impact: 0.12 },
-    ],
-  },
-  {
-    id: 'mitigated',
-    label: 'Renewables Transition',
-    baseline: 1.15,
-    features: [
-      { name: 'CO₂ Concentration (ppm)', value: '396 ppm', impact: 0.22 },
-      { name: 'Reforestation Cover', value: '38%', impact: -0.31 },
-      { name: 'Clean Grid Adoption', value: '74%', impact: -0.26 },
-      { name: 'Urban Heat Index', value: '+0.6°C', impact: 0.14 },
-      { name: 'Soil Moisture Retention', value: 'High', impact: -0.09 },
-    ],
+    note: 'Transcripts available privately on request.',
   },
 ]
