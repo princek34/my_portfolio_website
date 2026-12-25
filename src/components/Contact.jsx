@@ -55,7 +55,7 @@ export default function Contact({ onNotify }) {
             data-delay="270"
           >
             <span className="contact-tile__label">LOCATION</span>
-            <span className="contact-tile__value">Patna, Bihar</span>
+            <span className="contact-tile__value">Vaishali, Hajipur, Bihar</span>
           </div>
         </div>
 

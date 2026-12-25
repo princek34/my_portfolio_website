@@ -14,8 +14,8 @@ export const profile = {
     'Full-Stack MERN Developer',
     'Voice & Agentic AI Engineer',
   ],
-  location: 'Patna, Bihar (Studying in Ludhiana, Punjab)',
-  shortLocation: 'Patna · Ludhiana, IN',
+  location: 'Vaishali, Hajipur, Bihar (Studying in Ludhiana, Punjab)',
+  shortLocation: 'Hajipur, Vaishali · Ludhiana, IN',
   origin: 'Vaishali, Bihar',
   email: 'princek07194@gmail.com',
   // Optional: paste your Formspree or Web3Forms endpoint here to send real emails directly
@@ -117,7 +117,7 @@ export const experience = [
     end: 'Oct 2026',
     branch: 'tech-support',
     points: [
-      'Resolved live user queries over chat across a 3-month internship, guiding users through research services and workflows.',
+      'Resolved live user queries over chat across a 2-month internship, guiding users through research services and workflows.',
       'Documented recurring issues and escalated complex cases cleanly with internal teams.',
     ],
   },
@@ -162,7 +162,7 @@ export const projects = [
       { label: 'Stack', value: 'FastAPI+R19' },
     ],
     link: 'https://github.com/princek34/Travel-Voice-AI-Agent',
-    demoUrl: 'https://travel-voice-ai-agent.vercel.app',
+    demoUrl: 'https://voyager-ai-travel-demo.onrender.com',
     lang: 'Python',
     langColor: '#5eead4',
     theme: 'voice',
@@ -372,7 +372,7 @@ export const education = [
   },
   {
     id: 'sss-12',
-    school: 'Sambhupur Kori Senior Secondary School',
+    school: 'Shambhupur Koari Senior Secondary School',
     degree: 'Senior Secondary (12th — Science)',
     location: 'Vaishali, Bihar',
     period: '2021 — 2023',

@@ -48,7 +48,7 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <span className="meta-bar__right">Patna, Bihar, India</span>
+          <span className="meta-bar__right">Vaishali, Hajipur, Bihar</span>
 
           <button
             type="button"
