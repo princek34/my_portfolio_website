@@ -1,33 +1,38 @@
 /* ==========================================================================
    Canva Reference Design System — Black, Metallic Silver & Warm Gold
-   Pure #000000 canvas, brushed silver banner, #161618 charcoal cards,
-   #d8b85a warm gold script & status line, crisp white rectangular CTAs.
+   Upgraded with crisp 2D tactile card elevation, offset button shadows,
+   and smooth upward scroll-reveal choreography.
    ========================================================================== */
 :root {
   --bg: #000000;
-  --surface: #161618;
-  --surface-hover: #1d1d21;
-  --surface-term: #141416;
-  --surface-light: #dcdde0;
+  --surface: #141417;
+  --surface-elevated: #1a1a1f;
+  --surface-hover: #202026;
+  --surface-term: #121215;
+  --surface-light: #e2e3e6;
 
-  --border: #26262a;
-  --border-strong: #3a3a40;
+  --border: #2a2a30;
+  --border-strong: #42424b;
+  --shadow-2d: #1c1c22;
+  --shadow-gold: #d6b656;
 
   --text: #f5f5f5;
-  --text-dim: #b4b6bc;
-  --text-muted: #8a8d94;
+  --text-dim: #b6b8bf;
+  --text-muted: #8e919a;
   --text-dark: #0a0a0c;
 
   --gold: #d6b656;
-  --gold-bright: #e7cc74;
+  --gold-bright: #ecd27a;
+  --gold-soft: rgba(214, 182, 86, 0.12);
 
   --font-script: 'Great Vibes', cursive;
   --font-display: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
 
-  --max-width: 1120px;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --max-width: 1140px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 *,
@@ -41,7 +46,7 @@
 html {
   background: var(--bg);
   scroll-behavior: smooth;
-  scroll-padding-top: 56px;
+  scroll-padding-top: 68px;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -146,12 +151,13 @@ h4 {
 }
 
 .section {
-  padding: 88px 0;
+  padding: 92px 0;
+  position: relative;
 }
 
 @media (max-width: 720px) {
   .section {
-    padding: 64px 0;
+    padding: 68px 0;
   }
   .container {
     padding: 0 20px;
@@ -161,29 +167,119 @@ h4 {
 .comment-eyebrow {
   font-family: var(--font-mono);
   font-size: 12.5px;
-  color: var(--text-dim);
-  letter-spacing: 0.01em;
-  margin-bottom: 14px;
+  color: var(--gold);
+  letter-spacing: 0.02em;
+  margin-bottom: 12px;
 }
 
 .section-heading {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.8vw, 2.75rem);
+  font-size: clamp(2rem, 3.8vw, 2.8rem);
   font-weight: 700;
   letter-spacing: -0.025em;
   color: var(--text);
-  margin-bottom: 36px;
+  margin-bottom: 38px;
 }
 
-.reveal {
+/* ==========================================================================
+   Smooth Upward Scroll-Reveal System
+   Every [data-reveal] block slides up cleanly into view as you scroll down.
+   ========================================================================== */
+[data-reveal] {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+  transform: translate3d(0, 38px, 0) scale(0.985);
+  transition:
+    opacity 0.68s var(--ease),
+    transform 0.72s var(--ease);
+  will-change: opacity, transform;
 }
 
-.reveal.is-visible {
+[data-reveal='left'] {
+  transform: translate3d(-28px, 24px, 0);
+}
+
+[data-reveal='right'] {
+  transform: translate3d(28px, 24px, 0);
+}
+
+[data-reveal='scale'] {
+  transform: translate3d(0, 30px, 0) scale(0.95);
+}
+
+[data-reveal].is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Hero load entrance */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Tactile 2D Buttons (offset edge press effect) */
+.btn-sharp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 26px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1.5px solid transparent;
+  transition:
+    transform 0.16s var(--ease-snap),
+    box-shadow 0.16s var(--ease-snap),
+    background-color 0.16s var(--ease-snap),
+    border-color 0.16s var(--ease-snap),
+    color 0.16s var(--ease-snap);
+}
+
+.btn-sharp--white {
+  background: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+  box-shadow: 4px 4px 0 var(--gold);
+}
+
+.btn-sharp--white:hover {
+  background: var(--gold-bright);
+  border-color: var(--gold-bright);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 #ffffff;
+}
+
+.btn-sharp--white:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--gold);
+}
+
+.btn-sharp--outline {
+  background: #0c0c0f;
+  color: var(--text);
+  border-color: #46464f;
+  box-shadow: 3px 3px 0 #232329;
+}
+
+.btn-sharp--outline:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  transform: translate(-2px, -2px);
+  box-shadow: 5px 5px 0 var(--gold);
+}
+
+.btn-sharp--outline:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--gold);
 }
 
 /* Modal */
@@ -191,22 +287,22 @@ h4 {
   position: fixed;
   inset: 0;
   z-index: 500;
-  background: rgba(0, 0, 0, 0.85);
-  backdrop-filter: blur(6px);
+  background: rgba(0, 0, 0, 0.86);
+  backdrop-filter: blur(8px);
   display: grid;
   place-items: center;
   padding: 20px;
-  animation: fadeIn 0.18s var(--ease);
+  animation: fadeIn 0.2s var(--ease);
 }
 
 .modal-panel {
-  width: min(100%, 720px);
-  max-height: min(90vh, 840px);
+  width: min(100%, 760px);
+  max-height: min(90vh, 860px);
   overflow-y: auto;
-  background: #0e0e10;
-  border: 1px solid var(--border-strong);
-  box-shadow: 0 32px 80px -20px rgba(0, 0, 0, 0.9);
-  animation: slideUp 0.2s var(--ease);
+  background: #0c0c0f;
+  border: 1.5px solid #44444e;
+  box-shadow: 8px 8px 0 var(--gold), 0 32px 80px -20px rgba(0, 0, 0, 0.92);
+  animation: modalRise 0.28s var(--ease);
 }
 
 @keyframes fadeIn {
@@ -214,45 +310,9 @@ h4 {
   to { opacity: 1; }
 }
 
-@keyframes slideUp {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Buttons */
-.btn-sharp {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 13px 28px;
-  font-family: var(--font-display);
-  font-size: 12.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition: background-color 0.18s var(--ease), color 0.18s var(--ease),
-    border-color 0.18s var(--ease);
-}
-
-.btn-sharp--white {
-  background: #ffffff;
-  color: #000000;
-}
-
-.btn-sharp--white:hover {
-  background: var(--gold-bright);
-  color: #000000;
-}
-
-.btn-sharp--outline {
-  background: transparent;
-  color: var(--text);
-  border: 1px solid var(--border-strong);
-}
-
-.btn-sharp--outline:hover {
-  border-color: #ffffff;
+@keyframes modalRise {
+  from { opacity: 0; transform: translate3d(0, 24px, 0) scale(0.97); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
 
 /* Toast */
@@ -264,13 +324,14 @@ h4 {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  padding: 11px 16px;
-  background: var(--surface);
-  border: 1px solid var(--gold);
+  padding: 12px 18px;
+  background: #141418;
+  border: 1.5px solid var(--gold);
+  box-shadow: 4px 4px 0 #000000;
   color: var(--text);
   font-family: var(--font-mono);
   font-size: 12.5px;
-  animation: slideUp 0.2s var(--ease);
+  animation: heroRise 0.22s var(--ease);
 }
 
 .toast__icon {

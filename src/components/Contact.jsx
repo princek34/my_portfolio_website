@@ -19,10 +19,12 @@ export default function Contact({ onNotify }) {
   }
 
   return (
-    <section id="contact" className="section contact">
-      <div className="container reveal" ref={ref}>
-        <p className="comment-eyebrow">// Contact</p>
-        <h2 className="section-heading contact__heading">Let&apos;s build something together.</h2>
+    <section id="contact" className="section contact" ref={ref}>
+      <div className="container">
+        <p className="comment-eyebrow" data-reveal>// Contact</p>
+        <h2 className="section-heading contact__heading" data-reveal data-delay="60">
+          Let&apos;s build something together.
+        </h2>
 
         <div className="contact__tiles">
           <button
@@ -30,35 +32,46 @@ export default function Contact({ onNotify }) {
             className="contact-tile contact-tile--light"
             onClick={handleCopyEmail}
             aria-label={`Copy email address ${profile.email}`}
+            data-reveal="scale"
+            data-delay="90"
           >
             <span className="contact-tile__label">EMAIL</span>
             <span className="contact-tile__value">{profile.email}</span>
           </button>
 
-          <a href={PHONE_HREF} className="contact-tile contact-tile--dark">
+          <a
+            href={PHONE_HREF}
+            className="contact-tile contact-tile--dark"
+            data-reveal="scale"
+            data-delay="180"
+          >
             <span className="contact-tile__label">PHONE</span>
             <span className="contact-tile__value">{PHONE_DISPLAY}</span>
           </a>
 
-          <div className="contact-tile contact-tile--dark">
+          <div
+            className="contact-tile contact-tile--dark"
+            data-reveal="scale"
+            data-delay="270"
+          >
             <span className="contact-tile__label">LOCATION</span>
             <span className="contact-tile__value">Patna, Bihar</span>
           </div>
         </div>
 
-        <div className="contact__elsewhere">
+        <div className="contact__elsewhere" data-reveal data-delay="200">
           <p className="comment-eyebrow">// Elsewhere online</p>
           <div className="contact__links">
-            <a href={profile.github} target="_blank" rel="noopener noreferrer">
+            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="social-btn">
               GitHub: {profile.github.replace(/^https?:\/\//, '')}
             </a>
-            <a href={profile.hackerrank} target="_blank" rel="noopener noreferrer">
+            <a href={profile.hackerrank} target="_blank" rel="noopener noreferrer" className="social-btn">
               HackerRank: {profile.hackerrank.replace(/^https?:\/\/(www\.)?/, '')}
             </a>
-            <a href={profile.leetcode} target="_blank" rel="noopener noreferrer">
+            <a href={profile.leetcode} target="_blank" rel="noopener noreferrer" className="social-btn">
               LeetCode: {profile.leetcode.replace(/^https?:\/\//, '')}
             </a>
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="social-btn">
               LinkedIn: {profile.linkedin.replace(/^https?:\/\//, '')}
             </a>
           </div>
@@ -66,7 +79,7 @@ export default function Contact({ onNotify }) {
           <a
             href={profile.resume}
             download="Prince_Kumar_Resume.pdf"
-            className="btn-sharp btn-sharp--outline contact__resume"
+            className="btn-sharp btn-sharp--white contact__resume"
             onClick={() => onNotify?.('Resume download started')}
           >
             <ArrowDownToLine size={14} aria-hidden="true" />

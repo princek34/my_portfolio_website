@@ -1,12 +1,33 @@
 .top-header {
   position: relative;
-  z-index: 100;
+  z-index: 120;
   background: #000000;
 }
 
 .meta-bar {
-  background: #000000;
-  border-bottom: 1px solid #141416;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: rgba(0, 0, 0, 0.9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid #17171b;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.meta-bar--sticky {
+  border-bottom-color: #2c2c34;
+}
+
+.scroll-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold) 0%, #ffffff 100%);
+  pointer-events: none;
+  transition: width 0.08s linear;
 }
 
 .meta-bar__inner {
@@ -35,11 +56,30 @@
   font-family: var(--font-mono);
   font-size: 11.5px;
   color: var(--text-muted);
+  position: relative;
+  padding: 4px 0;
   transition: color 0.16s ease;
+}
+
+.meta-bar__nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s var(--ease);
 }
 
 .meta-bar__nav a:hover {
   color: var(--gold-bright);
+}
+
+.meta-bar__nav a:hover::after {
+  transform: scaleX(1);
 }
 
 .meta-bar__burger {
@@ -60,13 +100,14 @@
   font-family: var(--font-mono);
   font-size: 13px;
   color: var(--text-dim);
-  padding: 10px 4px;
+  padding: 11px 4px;
   border-bottom: 1px solid #1c1c20;
 }
 
 /* Brushed metallic silver ribbon matching the Canva design */
 .silver-ribbon {
   width: 100%;
+  margin-top: 54px;
   background: linear-gradient(
     90deg,
     #a8adb5 0%,
@@ -80,6 +121,7 @@
   color: #111214;
   border-top: 1px solid rgba(255, 255, 255, 0.45);
   border-bottom: 1px solid rgba(0, 0, 0, 0.25);
+  animation: heroRise 0.6s var(--ease) both;
 }
 
 .silver-ribbon__inner {

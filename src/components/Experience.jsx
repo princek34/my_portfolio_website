@@ -22,22 +22,32 @@ export default function Experience() {
   }
 
   return (
-    <section id="experience" className="section experience">
-      <div className="container reveal" ref={ref}>
-        <p className="comment-eyebrow">// Experience</p>
-        <h2 className="section-heading">Where I&apos;ve worked and learned</h2>
+    <section id="experience" className="section experience" ref={ref}>
+      <div className="container">
+        <p className="comment-eyebrow" data-reveal>// Experience</p>
+        <h2 className="section-heading" data-reveal data-delay="60">
+          Where I&apos;ve worked and learned
+        </h2>
 
         <div className="exp__split">
           <div className="exp__list">
-            {experience.map((job) => (
-              <article className="exp__item" key={job.id}>
-                <h3 className="exp__role">{job.role}</h3>
+            {experience.map((job, idx) => (
+              <article
+                className="exp__card"
+                key={job.id}
+                data-reveal="left"
+                data-delay={String(100 + idx * 100)}
+              >
+                <div className="exp__card-head">
+                  <h3 className="exp__role">{job.role}</h3>
+                  <span className="exp__badge">{job.type}</span>
+                </div>
                 <p className="exp__org">
                   {job.org}, {formatPeriod(job.start, job.end)}
                 </p>
                 <div className="exp__points">
-                  {job.points.map((point, idx) => (
-                    <p key={idx}>{point}</p>
+                  {job.points.map((point, i) => (
+                    <p key={i}>{point}</p>
                   ))}
                 </div>
               </article>
@@ -45,8 +55,13 @@ export default function Experience() {
           </div>
 
           <aside className="exp__stats" aria-label="Highlights">
-            {rightStats.map((item) => (
-              <div className="exp__stat" key={item.label}>
+            {rightStats.map((item, idx) => (
+              <div
+                className="exp__stat-card"
+                key={item.label}
+                data-reveal="right"
+                data-delay={String(140 + idx * 120)}
+              >
                 <strong className="exp__stat-num">{item.value}</strong>
                 <span className="exp__stat-label">{rightCaption(item)}</span>
               </div>
@@ -55,11 +70,11 @@ export default function Experience() {
         </div>
 
         <div className="exp__subgrid">
-          <div className="exp__sub">
+          <div className="exp__sub" data-reveal data-delay="80">
             <p className="comment-eyebrow">// Education</p>
             <ul className="exp__compact">
               {education.map((ed) => (
-                <li key={ed.id}>
+                <li key={ed.id} className="exp__compact-card">
                   <strong>{ed.school}</strong>
                   <span>
                     {ed.degree} · {ed.period} · {ed.detail}
@@ -69,11 +84,11 @@ export default function Experience() {
             </ul>
           </div>
 
-          <div className="exp__sub">
+          <div className="exp__sub" data-reveal data-delay="180">
             <p className="comment-eyebrow">// Certifications</p>
             <ul className="exp__compact">
               {certificates.map((cert) => (
-                <li key={cert.id}>
+                <li key={cert.id} className="exp__compact-card">
                   <strong>{cert.name}</strong>
                   <span>
                     {cert.issuer}

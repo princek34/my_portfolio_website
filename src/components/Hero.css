@@ -2,8 +2,8 @@
   position: relative;
   background: #000000;
   overflow: hidden;
-  padding: 76px 0 88px;
-  border-bottom: 1px solid #161618;
+  padding: 80px 0 92px;
+  border-bottom: 1px solid #18181d;
 }
 
 .hero__backdrop {
@@ -16,17 +16,23 @@
 .hero__pcb {
   width: 100%;
   height: 100%;
-  filter: blur(2.2px) saturate(0.85);
+  filter: blur(2px) saturate(0.85);
   opacity: 0.72;
   transform: scale(1.06);
+  animation: pcbDrift 18s ease-in-out infinite alternate;
+}
+
+@keyframes pcbDrift {
+  from { transform: scale(1.06) translate3d(0, 0, 0); }
+  to { transform: scale(1.09) translate3d(-10px, -6px, 0); }
 }
 
 .hero__vignette {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0.76) 100%),
-    linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.15) 45%, #000000 100%);
+    linear-gradient(90deg, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.44) 45%, rgba(0, 0, 0, 0.76) 100%),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.14) 45%, #000000 100%);
 }
 
 .hero__inner {
@@ -36,6 +42,10 @@
   grid-template-columns: 1.35fr 0.65fr;
   gap: 56px;
   align-items: center;
+}
+
+.hero__anim {
+  animation: heroRise 0.72s var(--ease) both;
 }
 
 .hero__comment {
@@ -52,7 +62,7 @@
   line-height: 1.05;
   letter-spacing: 0;
   margin-bottom: 14px;
-  background: linear-gradient(180deg, #f2dc8c 0%, #d4b14e 52%, #b6902e 100%);
+  background: linear-gradient(180deg, #f4df92 0%, #d4b14e 52%, #b6902e 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -74,11 +84,11 @@
   line-height: 1.65;
   color: #d0d2d7;
   max-width: 510px;
-  margin-bottom: 30px;
+  margin-bottom: 32px;
 }
 
 .hero__actions {
-  margin-bottom: 24px;
+  margin-bottom: 26px;
 }
 
 .hero__status {
@@ -91,13 +101,19 @@
 .hero__stats {
   display: flex;
   flex-direction: column;
-  gap: 28px;
+  gap: 24px;
   padding-left: 16px;
 }
 
 .hero__stat {
-  border-top: 1px solid #3c3c42;
+  border-top: 1px solid #3c3c44;
   padding-top: 16px;
+  transition: border-color 0.2s ease, transform 0.2s var(--ease);
+}
+
+.hero__stat:hover {
+  border-top-color: var(--gold);
+  transform: translateX(4px);
 }
 
 .hero__stat dt {

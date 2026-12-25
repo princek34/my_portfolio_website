@@ -2,11 +2,8 @@ import { useEffect, useState } from 'react'
 import { ArrowUpRight, ExternalLink, Github, X } from 'lucide-react'
 import { projects } from '../data.js'
 import { useReveal } from '../hooks/useReveal.js'
+import ProjectArtwork from './ProjectArtwork.jsx'
 import './Projects.css'
-
-function shortRepoUrl(url) {
-  return String(url || '').replace(/^https?:\/\//, '')
-}
 
 export default function Projects() {
   const ref = useReveal()
@@ -27,55 +24,84 @@ export default function Projects() {
   }, [selected])
 
   return (
-    <section id="projects" className="section projects">
-      <div className="container reveal" ref={ref}>
-        <p className="comment-eyebrow">// Projects</p>
-        <h2 className="section-heading">Things I&apos;ve built</h2>
+    <section id="projects" className="section projects" ref={ref}>
+      <div className="container">
+        <p className="comment-eyebrow" data-reveal>// Projects</p>
+        <h2 className="section-heading" data-reveal data-delay="60">
+          Things I&apos;ve built
+        </h2>
 
         <div className="projects__grid">
-          {projects.map((project) => (
-            <article className="proj-card" key={project.id}>
+          {projects.map((project, idx) => (
+            <article
+              className="proj-card"
+              key={project.id}
+              data-reveal="scale"
+              data-delay={String(80 + idx * 80)}
+            >
               <button
                 type="button"
-                className="proj-card__body"
+                className="proj-card__media-btn"
                 onClick={() => setSelected(project)}
-                aria-label={`View details for ${project.title}`}
+                aria-label={`Open case study for ${project.title}`}
               >
-                <h3 className="proj-card__title">{project.title}</h3>
-                <p className="proj-card__stack">{project.stack.join(', ')}</p>
-                <p className="proj-card__desc">{project.description}</p>
+                <ProjectArtwork theme={project.theme} title={project.title} />
               </button>
 
-              <div className="proj-card__foot">
-                <a
-                  href={project.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="proj-card__url"
-                >
-                  {shortRepoUrl(project.link)}
-                </a>
+              <div className="proj-card__content">
+                <div className="proj-card__meta">
+                  <span className="proj-card__cat">{project.category}</span>
+                  <span className="proj-card__period">{project.period}</span>
+                </div>
 
-                <div className="proj-card__links">
+                <h3 className="proj-card__title">{project.title}</h3>
+                <p className="proj-card__desc">{project.description}</p>
+
+                <div className="proj-card__tags">
+                  {project.stack.slice(0, 4).map((tech) => (
+                    <span key={tech} className="proj-tag">
+                      {tech}
+                    </span>
+                  ))}
+                  {project.stack.length > 4 && (
+                    <span className="proj-tag proj-tag--more">
+                      +{project.stack.length - 4}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div className="proj-card__foot">
+                <button
+                  type="button"
+                  className="proj-btn proj-btn--primary"
+                  onClick={() => setSelected(project)}
+                >
+                  Details
+                  <ArrowUpRight size={13} aria-hidden="true" />
+                </button>
+
+                <div className="proj-card__foot-right">
                   {project.demoUrl && (
                     <a
                       href={project.demoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="proj-card__action"
+                      className="proj-btn proj-btn--gold"
                     >
                       Live
                       <ExternalLink size={12} aria-hidden="true" />
                     </a>
                   )}
-                  <button
-                    type="button"
-                    className="proj-card__action"
-                    onClick={() => setSelected(project)}
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="proj-btn"
                   >
-                    Details
-                    <ArrowUpRight size={12} aria-hidden="true" />
-                  </button>
+                    <Github size={13} aria-hidden="true" />
+                    Code
+                  </a>
                 </div>
               </div>
             </article>
@@ -111,6 +137,10 @@ export default function Projects() {
               </button>
             </div>
 
+            <div className="proj-modal__hero">
+              <ProjectArtwork theme={selected.theme} title={selected.title} />
+            </div>
+
             <div className="proj-modal__body">
               <div className="proj-modal__cols">
                 <div className="proj-modal__box">
@@ -134,7 +164,13 @@ export default function Projects() {
 
               <div className="proj-modal__section">
                 <h4>TECH STACK</h4>
-                <p className="proj-modal__stack">{selected.stack.join(' · ')}</p>
+                <div className="proj-card__tags">
+                  {selected.stack.map((tech) => (
+                    <span key={tech} className="proj-tag">
+                      {tech}
+                    </span>
+                  ))}
+                </div>
               </div>
 
               <div className="proj-modal__foot">

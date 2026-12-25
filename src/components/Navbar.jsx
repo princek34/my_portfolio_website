@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
 import './Navbar.css'
 
@@ -12,10 +12,29 @@ const LINKS = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const [progress, setProgress] = useState(0)
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY
+      setScrolled(y > 24)
+      const total = document.documentElement.scrollHeight - window.innerHeight
+      setProgress(total > 0 ? Math.min(100, Math.max(0, (y / total) * 100)) : 0)
+    }
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   return (
     <header className="top-header" id="top">
-      <div className="meta-bar">
+      <div className={`meta-bar ${scrolled ? 'meta-bar--sticky' : ''}`}>
+        <div
+          className="scroll-progress"
+          style={{ width: `${progress}%` }}
+          aria-hidden="true"
+        />
         <div className="container meta-bar__inner">
           <a href="#top" className="meta-bar__left">
             Portfolio / 2026

@@ -1,36 +1,49 @@
 import { useEffect, useRef } from 'react'
 
 /**
- * Reveals an element once it enters the viewport via IntersectionObserver.
- * Falls back gracefully to visible when IntersectionObserver is unavailable
- * or prefers-reduced-motion is set.
+ * Observes a section container and smoothly triggers upward scroll reveals
+ * on the container AND any descendant marked with `[data-reveal]`, applying
+ * clean staggered delays (`data-delay` in ms or automatic index stagger).
  */
-export function useReveal(threshold = 0.12) {
+export function useReveal(threshold = 0.08) {
   const ref = useRef(null)
 
   useEffect(() => {
-    const node = ref.current
-    if (!node) return undefined
+    const root = ref.current
+    if (!root) return undefined
+
+    const targets = Array.from(root.querySelectorAll('[data-reveal]'))
+    const nodes = targets.length > 0 ? targets : [root]
+
+    const showAll = () => {
+      nodes.forEach((el) => el.classList.add('is-visible'))
+    }
 
     if (
       typeof IntersectionObserver === 'undefined' ||
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
     ) {
-      node.classList.add('is-visible')
+      showAll()
       return undefined
     }
 
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible')
-          observer.unobserve(entry.target)
-        }
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const delay = entry.target.getAttribute('data-delay')
+            if (delay) {
+              entry.target.style.transitionDelay = `${delay}ms`
+            }
+            entry.target.classList.add('is-visible')
+            observer.unobserve(entry.target)
+          }
+        })
       },
-      { threshold, rootMargin: '0px 0px -30px 0px' },
+      { threshold, rootMargin: '0px 0px -40px 0px' },
     )
 
-    observer.observe(node)
+    nodes.forEach((el) => observer.observe(el))
     return () => observer.disconnect()
   }, [threshold])
 
