@@ -1,139 +1,104 @@
-import { useEffect, useRef, useState } from 'react'
-import { ArrowDownToLine, ArrowUpRight, Mail, MapPin, Sparkles } from 'lucide-react'
 import { profile, stats } from '../data.js'
 import './Hero.css'
 
-const PORTRAIT_SRC = '/prince_profile_studio.jpg'
+export default function Hero() {
+  // Show the exact 3 hero stats from Canva layout: 50+ DSA, 4+ hackathons, 7.84 CGPA
+  const heroStats = [
+    stats.find((s) => s.label.toLowerCase().includes('dsa')) || stats[1],
+    stats.find((s) => s.label.toLowerCase().includes('hack')) || stats[2],
+    stats.find((s) => s.label.toLowerCase().includes('cgpa')) || stats[0],
+  ]
 
-export default function Hero({ onNotify }) {
-  const [roleIndex, setRoleIndex] = useState(0)
-  const cardRef = useRef(null)
-
-  useEffect(() => {
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduced) return undefined
-    const interval = window.setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % profile.rotatingRoles.length)
-    }, 2800)
-    return () => window.clearInterval(interval)
-  }, [])
-
-  // Real pointer-driven 3D tilt (without overflow:hidden flattening preserve-3d)
-  const handlePointerMove = (event) => {
-    const card = cardRef.current
-    if (!card) return
-    const rect = card.getBoundingClientRect()
-    const px = (event.clientX - rect.left) / rect.width - 0.5
-    const py = (event.clientY - rect.top) / rect.height - 0.5
-    card.style.setProperty('--rx', `${(-py * 8).toFixed(2)}deg`)
-    card.style.setProperty('--ry', `${(px * 10).toFixed(2)}deg`)
-    card.style.setProperty('--mx', `${((px + 0.5) * 100).toFixed(1)}%`)
-    card.style.setProperty('--my', `${((py + 0.5) * 100).toFixed(1)}%`)
-  }
-
-  const handlePointerLeave = () => {
-    const card = cardRef.current
-    if (!card) return
-    card.style.setProperty('--rx', '0deg')
-    card.style.setProperty('--ry', '0deg')
-    card.style.setProperty('--mx', '50%')
-    card.style.setProperty('--my', '30%')
+  const statLabel = (item) => {
+    const l = item.label.toLowerCase()
+    if (l.includes('dsa')) return 'DSA problems solved'
+    if (l.includes('hack')) return `hackathons, ${item.sub}`
+    if (l.includes('cgpa')) return 'CGPA out of 10'
+    return item.sub || item.label
   }
 
   return (
-    <section id="top" className="hero">
+    <section className="hero">
+      {/* Moody dark PCB trace backdrop matching the Canva hero background */}
+      <div className="hero__backdrop" aria-hidden="true">
+        <svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" className="hero__pcb">
+          <defs>
+            <linearGradient id="pcb-fade" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#0a3a5c" stopOpacity="0.22" />
+              <stop offset="50%" stopColor="#126894" stopOpacity="0.48" />
+              <stop offset="100%" stopColor="#072136" stopOpacity="0.18" />
+            </linearGradient>
+            <radialGradient id="pcb-glow" cx="58%" cy="46%" r="52%">
+              <stop offset="0%" stopColor="#116692" stopOpacity="0.34" />
+              <stop offset="60%" stopColor="#082438" stopOpacity="0.12" />
+              <stop offset="100%" stopColor="#000000" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <rect width="1200" height="600" fill="url(#pcb-glow)" />
+          <g transform="rotate(-14 640 310)" stroke="url(#pcb-fade)" fill="none" strokeWidth="2">
+            {/* Board outline */}
+            <rect x="190" y="95" width="760" height="430" rx="18" strokeOpacity="0.55" strokeWidth="3" />
+            {/* Chip packages */}
+            <rect x="440" y="210" width="130" height="120" rx="6" fill="#061420" fillOpacity="0.65" />
+            <rect x="650" y="260" width="90" height="90" rx="5" fill="#061420" fillOpacity="0.55" />
+            <rect x="290" y="260" width="78" height="135" rx="4" fill="#061420" fillOpacity="0.5" />
+            {/* Circuit traces */}
+            <path d="M190 175 H390 L440 225" />
+            <path d="M190 215 H360 L440 265" />
+            <path d="M570 240 H625 L650 285" />
+            <path d="M570 275 H620 L650 305" />
+            <path d="M570 305 H610 L650 335" />
+            <path d="M740 285 H845 L895 235 H950" />
+            <path d="M740 320 H835 L885 370 H950" />
+            <path d="M475 330 V405 L535 455 H780 L835 400" />
+            <path d="M510 330 V385 L555 430 H750" />
+            <path d="M368 310 H415 L440 310" />
+            <path d="M320 260 V150 H690 L740 200 V260" />
+            <path d="M235 420 H345 L405 360 H440" />
+            <path d="M620 120 V185 L570 230" />
+            <path d="M790 120 V210 L740 260" />
+            <path d="M260 125 H460 L500 165 V210" />
+            {/* Solder pads / vias */}
+            {[
+              [390, 175], [360, 215], [625, 240], [845, 285], [835, 320],
+              [535, 455], [780, 455], [555, 430], [750, 430], [690, 150],
+              [345, 420], [460, 125], [885, 370], [895, 235], [405, 360],
+              [485, 165], [620, 185], [790, 210], [295, 175], [690, 430],
+            ].map(([cx, cy], idx) => (
+              <circle key={idx} cx={cx} cy={cy} r="5.5" fill="#0d4a6e" fillOpacity="0.65" stroke="#3aa0d4" strokeOpacity="0.45" />
+            ))}
+          </g>
+        </svg>
+        <div className="hero__vignette" />
+      </div>
+
       <div className="container hero__inner">
         <div className="hero__copy">
-          <div className="hero__status">
-            <span className="hero__status-dot" aria-hidden="true" />
-            <span>{profile.availability}</span>
-            <span className="hero__status-sep" aria-hidden="true">·</span>
-            <span className="hero__status-loc">
-              <MapPin size={12} aria-hidden="true" />
-              {profile.shortLocation}
-            </span>
-          </div>
+          <p className="hero__comment">// hello, world</p>
 
-          <h1 className="hero__title">
-            <span className="hero__greeting">Hi, I&apos;m</span>
-            <span className="hero__name">{profile.name}</span>
-            <span className="hero__role-slot" aria-live="off">
-              <span key={roleIndex} className="hero__role">
-                {profile.rotatingRoles[roleIndex]}
-              </span>
-            </span>
-          </h1>
+          <h1 className="hero__name">{profile.name}</h1>
+
+          <p className="hero__headline">Software engineer who ships.</p>
 
           <p className="hero__tagline">{profile.tagline}</p>
 
           <div className="hero__actions">
-            <a
-              href={profile.resume}
-              download="Prince_Kumar_Resume.pdf"
-              className="btn btn-primary"
-              onClick={() => onNotify?.('Resume download started')}
-            >
-              <ArrowDownToLine size={15} aria-hidden="true" />
-              Download Resume
-            </a>
-            <a href="#projects" className="btn btn-ghost">
-              Explore Projects
-              <ArrowUpRight size={15} aria-hidden="true" />
-            </a>
-            <a href="#contact" className="btn btn-ghost">
-              <Mail size={15} aria-hidden="true" />
-              Contact
+            <a href="#projects" className="btn-sharp btn-sharp--white">
+              VIEW MY WORK
             </a>
           </div>
 
-          <dl className="hero__stats">
-            {stats.map((item) => (
-              <div key={item.label} className="hero__stat">
-                <dt>{item.value}</dt>
-                <dd>{item.label}</dd>
-                <span className="hero__stat-sub">{item.sub}</span>
-              </div>
-            ))}
-          </dl>
+          <p className="hero__status">$ status: open_to_work &nbsp;|&nbsp; build: passing</p>
         </div>
 
-        <div className="hero__portrait-wrap">
-          <div
-            className="portrait-stage"
-            onPointerMove={handlePointerMove}
-            onPointerLeave={handlePointerLeave}
-          >
-            <div className="portrait-glow" aria-hidden="true" />
-            <div className="portrait-card" ref={cardRef}>
-              <div className="portrait-frame">
-                <img
-                  src={PORTRAIT_SRC}
-                  alt="Prince Kumar — Software Engineer specializing in Full Stack and AI/ML"
-                  width="720"
-                  height="960"
-                  fetchPriority="high"
-                  decoding="sync"
-                  className="portrait-img"
-                />
-                <div className="portrait-vignette" aria-hidden="true" />
-                <div className="portrait-sheen" aria-hidden="true" />
-              </div>
-
-              <div className="portrait-badge portrait-badge--bottom">
-                <span className="portrait-badge__dot" aria-hidden="true" />
-                <div>
-                  <strong>Full Stack + AI/ML</strong>
-                  <span>React · FastAPI · XGBoost · Voice AI</span>
-                </div>
-              </div>
-
-              <div className="portrait-badge portrait-badge--top">
-                <Sparkles size={13} aria-hidden="true" />
-                <span>B.Tech AI/ML · 7.84 CGPA</span>
-              </div>
+        <dl className="hero__stats">
+          {heroStats.map((item) => (
+            <div className="hero__stat" key={item.label}>
+              <dt>{item.value}</dt>
+              <dd>{statLabel(item)}</dd>
             </div>
-          </div>
-        </div>
+          ))}
+        </dl>
       </div>
     </section>
   )

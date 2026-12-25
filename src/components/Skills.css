@@ -1,96 +1,54 @@
 .skills__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.skills__card {
-  padding: 24px;
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-}
-
-.skills__card--amber:hover {
-  border-color: var(--border-amber);
-}
-
-.skills__head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.skills__icon-wrap {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  display: inline-grid;
-  place-items: center;
-  flex-shrink: 0;
-}
-
-.skills__icon-wrap.is-cyan {
-  background: var(--cyan-soft);
-  border: 1px solid var(--border-cyan);
-  color: var(--cyan);
-}
-
-.skills__icon-wrap.is-amber {
-  background: var(--amber-soft);
-  border: 1px solid var(--border-amber);
-  color: var(--amber);
+  gap: 36px 40px;
+  margin-bottom: 44px;
 }
 
 .skills__title {
-  font-size: 1.05rem;
-  color: var(--text);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 10px;
 }
 
-.skills__count {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  color: var(--text-faint);
+.skills__items {
+  font-size: 0.92rem;
+  line-height: 1.68;
+  color: var(--text-dim);
 }
 
-.skills__list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.skills__item {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text);
-  background: rgba(11, 17, 32, 0.85);
+.skills__terminal {
+  background: var(--surface-term);
   border: 1px solid var(--border);
-  border-radius: 7px;
-  padding: 6px 11px;
-  transition: border-color 0.2s var(--ease), color 0.2s var(--ease);
+  padding: 20px 24px;
+  overflow-x: auto;
 }
 
-.skills__card:hover .skills__item {
-  border-color: rgba(148, 163, 184, 0.28);
+.skills__terminal pre {
+  font-family: var(--font-mono);
+  font-size: 12.8px;
+  line-height: 1.85;
+  margin: 0;
 }
 
-.skills__card:hover .skills__item:hover {
-  border-color: var(--cyan);
-  color: var(--cyan);
+.term-cmd {
+  color: #e4e4e7;
 }
 
-.skills__card--amber:hover .skills__item:hover {
-  border-color: var(--amber);
-  color: var(--amber);
+.term-out {
+  color: #9e9fa7;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 860px) {
   .skills__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
   }
 }
 
-@media (max-width: 620px) {
+@media (max-width: 560px) {
   .skills__grid {
     grid-template-columns: 1fr;
   }
