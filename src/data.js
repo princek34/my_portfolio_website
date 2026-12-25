@@ -113,8 +113,8 @@ export const experience = [
     org: 'Optimoshell Global Pvt. Ltd.',
     role: 'Tech Chat Support Intern, Research Expert',
     type: 'Internship',
-    start: 'Aug 2026',
-    end: 'Oct 2026',
+    start: '3 Aug 2026',
+    end: '30 Sep 2026',
     branch: 'tech-support',
     points: [
       'Resolved live user queries over chat across a 2-month internship, guiding users through research services and workflows.',
