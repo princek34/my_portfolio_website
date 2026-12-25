@@ -25,8 +25,8 @@ export default function About() {
               <img
                 src="/prince_profile_black.jpg"
                 alt={`${profile.name} — ${profile.role}`}
-                width="960"
-                height="1080"
+                width="1199"
+                height="1312"
                 decoding="sync"
               />
             </div>

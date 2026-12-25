@@ -31,7 +31,7 @@
 }
 
 .about__portrait {
-  max-width: 340px;
+  max-width: 380px;
   width: 100%;
   margin-left: auto;
 }
@@ -39,23 +39,24 @@
 .about__portrait-frame {
   position: relative;
   background: #000000;
-  border: 1.5px solid #2f2f38;
-  box-shadow: 7px 7px 0 var(--gold);
-  overflow: hidden;
-  transition: transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  border: none;
+  border-right: 4px solid var(--gold);
+  box-shadow: none;
+  overflow: visible;
+  transition: transform 0.25s var(--ease), border-color 0.25s var(--ease);
 }
 
 .about__portrait-frame:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 10px 10px 0 var(--gold-bright);
+  transform: translateX(-3px);
+  border-right-color: var(--gold-bright);
 }
 
 .about__portrait img {
   width: 100%;
-  aspect-ratio: 4 / 4.5;
-  object-fit: cover;
-  object-position: 50% 18%;
+  height: auto;
   display: block;
+  object-fit: contain;
+  background: #000000;
 }
 
 .about__meta {
