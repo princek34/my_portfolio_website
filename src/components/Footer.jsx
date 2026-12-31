@@ -1,17 +1,265 @@
-import { ArrowUp } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { ArrowUp, MessageSquarePlus, Send, Star, X } from 'lucide-react'
 import { profile } from '../data.js'
 import './Footer.css'
 
-export default function Footer() {
+const STORAGE_KEY = 'portfolio_reviews_v1'
+
+function loadReviews() {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY)
+    const parsed = raw ? JSON.parse(raw) : []
+    return Array.isArray(parsed) ? parsed : []
+  } catch {
+    return []
+  }
+}
+
+export default function Footer({ onNotify }) {
+  const [open, setOpen] = useState(false)
+  const [reviews, setReviews] = useState([])
+  const [name, setName] = useState('')
+  const [role, setRole] = useState('')
+  const [rating, setRating] = useState(5)
+  const [message, setMessage] = useState('')
+  const [error, setError] = useState('')
+
+  useEffect(() => {
+    setReviews(loadReviews())
+  }, [])
+
+  useEffect(() => {
+    if (!open) return undefined
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => {
+      document.body.style.overflow = prev
+      window.removeEventListener('keydown', onKeyDown)
+    }
+  }, [open])
+
+  const handleSubmit = (event) => {
+    event.preventDefault()
+    const cleanName = name.trim()
+    const cleanMessage = message.trim()
+    if (!cleanName || !cleanMessage) {
+      setError('Please enter your name and review.')
+      return
+    }
+
+    const entry = {
+      id: Date.now(),
+      name: cleanName,
+      role: role.trim(),
+      rating,
+      message: cleanMessage,
+      date: new Date().toLocaleDateString('en-IN', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+      }),
+    }
+
+    const updated = [entry, ...reviews]
+    setReviews(updated)
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated))
+    } catch {
+      // Ignore storage quota or privacy mode errors
+    }
+
+    setName('')
+    setRole('')
+    setRating(5)
+    setMessage('')
+    setError('')
+    onNotify?.('Thank you for your review!')
+  }
+
   return (
     <footer className="footer">
       <div className="container footer__inner">
         <span>© {new Date().getFullYear()} {profile.name}</span>
+
+        <button
+          type="button"
+          className="footer__review-btn"
+          onClick={() => setOpen(true)}
+        >
+          <MessageSquarePlus size={14} aria-hidden="true" />
+          Write a Review
+          {reviews.length > 0 && (
+            <span className="footer__review-count">{reviews.length}</span>
+          )}
+        </button>
+
         <a href="#top" className="footer__top">
           Back to top
           <ArrowUp size={13} aria-hidden="true" />
         </a>
       </div>
+
+      {open && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="review-modal-title"
+          onClick={() => setOpen(false)}
+        >
+          <div className="modal-panel review-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="review-modal__head">
+              <div>
+                <p className="review-modal__meta">// Portfolio Review</p>
+                <h3 id="review-modal-title" className="review-modal__title">
+                  Share your feedback
+                </h3>
+              </div>
+              <button
+                type="button"
+                className="review-modal__close"
+                aria-label="Close review modal"
+                onClick={() => setOpen(false)}
+              >
+                <X size={18} aria-hidden="true" />
+              </button>
+            </div>
+
+            <form className="review-form" onSubmit={handleSubmit} noValidate>
+              <div className="review-form__group">
+                <label className="review-form__label">RATING</label>
+                <div className="review-stars" role="radiogroup" aria-label="Star rating">
+                  {[1, 2, 3, 4, 5].map((value) => (
+                    <button
+                      key={value}
+                      type="button"
+                      className={`review-star ${value <= rating ? 'is-active' : ''}`}
+                      onClick={() => setRating(value)}
+                      aria-label={`${value} star${value > 1 ? 's' : ''}`}
+                      aria-pressed={value === rating}
+                    >
+                      <Star
+                        size={18}
+                        fill={value <= rating ? 'currentColor' : 'none'}
+                        aria-hidden="true"
+                      />
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              <div className="review-form__row">
+                <div className="review-form__group">
+                  <label htmlFor="review-name" className="review-form__label">
+                    NAME *
+                  </label>
+                  <input
+                    id="review-name"
+                    type="text"
+                    className="review-input"
+                    placeholder="Your name"
+                    value={name}
+                    onChange={(e) => {
+                      setName(e.target.value)
+                      if (error) setError('')
+                    }}
+                    maxLength={80}
+                    required
+                  />
+                </div>
+                <div className="review-form__group">
+                  <label htmlFor="review-role" className="review-form__label">
+                    ROLE / COMPANY
+                  </label>
+                  <input
+                    id="review-role"
+                    type="text"
+                    className="review-input"
+                    placeholder="Optional"
+                    value={role}
+                    onChange={(e) => setRole(e.target.value)}
+                    maxLength={100}
+                  />
+                </div>
+              </div>
+
+              <div className="review-form__group">
+                <label htmlFor="review-message" className="review-form__label">
+                  YOUR REVIEW *
+                </label>
+                <textarea
+                  id="review-message"
+                  className="review-input review-textarea"
+                  placeholder="Write your review or feedback about my portfolio..."
+                  value={message}
+                  onChange={(e) => {
+                    setMessage(e.target.value)
+                    if (error) setError('')
+                  }}
+                  rows={4}
+                  maxLength={600}
+                  required
+                />
+              </div>
+
+              {error && (
+                <p className="review-form__error" role="alert">
+                  {error}
+                </p>
+              )}
+
+              <div className="review-form__foot">
+                <button type="submit" className="btn-sharp btn-sharp--white">
+                  <Send size={13} aria-hidden="true" />
+                  SUBMIT REVIEW
+                </button>
+              </div>
+            </form>
+
+            {reviews.length > 0 && (
+              <div className="review-list">
+                <h4 className="review-list__heading">
+                  REVIEWS ({reviews.length})
+                </h4>
+                <div className="review-list__items">
+                  {reviews.map((item) => (
+                    <article className="review-item" key={item.id}>
+                      <div className="review-item__top">
+                        <div>
+                          <strong className="review-item__name">{item.name}</strong>
+                          {item.role && (
+                            <span className="review-item__role"> · {item.role}</span>
+                          )}
+                        </div>
+                        <span className="review-item__date">{item.date}</span>
+                      </div>
+                      <div
+                        className="review-item__stars"
+                        aria-label={`Rated ${item.rating} out of 5`}
+                      >
+                        {[1, 2, 3, 4, 5].map((n) => (
+                          <Star
+                            key={n}
+                            size={12}
+                            fill={n <= item.rating ? 'currentColor' : 'none'}
+                            className={n <= item.rating ? 'is-active' : ''}
+                            aria-hidden="true"
+                          />
+                        ))}
+                      </div>
+                      <p className="review-item__text">{item.message}</p>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </footer>
   )
 }

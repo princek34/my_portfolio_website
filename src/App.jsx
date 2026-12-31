@@ -33,7 +33,7 @@ export default function App() {
         <Experience />
         <Contact onNotify={notify} />
       </main>
-      <Footer />
+      <Footer onNotify={notify} />
 
       {toast && (
         <div className="toast" role="status" aria-live="polite" key={toast.id}>

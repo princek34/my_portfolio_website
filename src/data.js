@@ -222,6 +222,7 @@ export const projects = [
       { label: 'Test Set', value: '1,473 Img' },
     ],
     link: 'https://github.com/princek34/waste-classification-VIT',
+    demoUrl: 'https://waste-classification-vit-1.onrender.com/',
     lang: 'Python',
     langColor: '#5eead4',
     theme: 'waste',
