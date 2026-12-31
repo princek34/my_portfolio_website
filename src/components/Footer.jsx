@@ -23,10 +23,12 @@ function buildMailtoHref(entry) {
   const lines = [
     `Name: ${entry.name}`,
     entry.role ? `Role / Company: ${entry.role}` : null,
+    entry.email ? `Email: ${entry.email}` : null,
+    entry.phone ? `Phone: ${entry.phone}` : null,
     `Rating: ${entry.rating} / 5 stars`,
     `Date: ${entry.date}`,
     '',
-    'Review:',
+    'Feedback / Review:',
     entry.message,
   ].filter((line) => line !== null)
   const body = encodeURIComponent(lines.join('\n'))
@@ -38,6 +40,8 @@ export default function Footer({ onNotify }) {
   const [reviews, setReviews] = useState([])
   const [name, setName] = useState('')
   const [role, setRole] = useState('')
+  const [email, setEmail] = useState('')
+  const [phone, setPhone] = useState('')
   const [rating, setRating] = useState(5)
   const [message, setMessage] = useState('')
   const [honey, setHoney] = useState('')
@@ -80,9 +84,16 @@ export default function Footer({ onNotify }) {
 
     const cleanName = name.trim()
     const cleanRole = role.trim()
+    const cleanEmail = email.trim()
+    const cleanPhone = phone.trim()
     const cleanMessage = message.trim()
-    if (!cleanName || !cleanMessage) {
-      setError('Please enter your name and review.')
+    if (!cleanName || !cleanEmail || !cleanPhone || !cleanMessage) {
+      setError('Please fill in your name, email, phone number, and feedback.')
+      setStatus('')
+      return
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setError('Please enter a valid email address.')
       setStatus('')
       return
     }
@@ -90,7 +101,7 @@ export default function Footer({ onNotify }) {
     // Honeypot spam guard
     if (honey.trim()) return
 
-    const entry = {
+    const publicEntry = {
       id: Date.now(),
       name: cleanName,
       role: cleanRole,
@@ -101,6 +112,12 @@ export default function Footer({ onNotify }) {
         month: 'short',
         year: 'numeric',
       }),
+    }
+
+    const emailEntry = {
+      ...publicEntry,
+      email: cleanEmail,
+      phone: cleanPhone,
     }
 
     const web3Key = (profile.web3formsKey || '').trim()
@@ -123,20 +140,23 @@ export default function Footer({ onNotify }) {
             access_key: web3Key,
             subject: `New Portfolio Review (${rating}/5) from ${cleanName}`,
             from_name: cleanName,
+            replyto: cleanEmail,
             name: cleanName,
+            email: cleanEmail,
+            phone: cleanPhone,
             role: cleanRole || 'Not provided',
             rating: `${rating} / 5 stars`,
             message: cleanMessage,
-            date: entry.date,
+            date: publicEntry.date,
           }),
         })
         const data = await response.json().catch(() => ({}))
         if (!response.ok || !data?.success) {
           throw new Error(data?.message || 'Web3Forms failed')
         }
-        saveLocal(entry)
-        setStatus('Thank you! Your review has been sent to Prince.')
-        onNotify?.('Review sent! Thank you for your feedback.')
+        saveLocal(publicEntry)
+        setStatus('Thank you! Your feedback has been sent to Prince.')
+        onNotify?.('Feedback sent! Thank you for your review.')
       } else if (customEndpoint) {
         const response = await fetch(customEndpoint, {
           method: 'POST',
@@ -147,34 +167,40 @@ export default function Footer({ onNotify }) {
           body: JSON.stringify({
             subject: `New Portfolio Review (${rating}/5) from ${cleanName}`,
             name: cleanName,
+            email: cleanEmail,
+            phone: cleanPhone,
             role: cleanRole || 'Not provided',
             rating: `${rating} / 5 stars`,
             message: cleanMessage,
-            date: entry.date,
+            date: publicEntry.date,
           }),
         })
         if (!response.ok) {
           throw new Error('Submission failed')
         }
-        saveLocal(entry)
-        setStatus('Thank you! Your review has been sent to Prince.')
-        onNotify?.('Review sent! Thank you for your feedback.')
+        saveLocal(publicEntry)
+        setStatus('Thank you! Your feedback has been sent to Prince.')
+        onNotify?.('Feedback sent! Thank you for your review.')
       } else {
-        saveLocal(entry)
-        setLastSubmitted(entry)
-        setStatus('Review saved! Click below to send it directly to Prince by email.')
-        onNotify?.('Review saved! Thank you for your feedback.')
+        saveLocal(publicEntry)
+        setLastSubmitted(emailEntry)
+        setStatus(
+          'Review saved! Click "SEND VIA EMAIL" below to send your feedback straight to Prince.'
+        )
+        onNotify?.('Review saved! Click Send via Email to deliver.')
       }
 
       setName('')
       setRole('')
+      setEmail('')
+      setPhone('')
       setRating(5)
       setMessage('')
     } catch {
       setError(
-        'Could not send automatically right now. Please try again or email it directly below.'
+        'Could not send automatically right now. Please try again or click Send via Email below.'
       )
-      setLastSubmitted(entry)
+      setLastSubmitted(emailEntry)
     } finally {
       setSubmitting(false)
     }
@@ -293,6 +319,45 @@ export default function Footer({ onNotify }) {
                     value={role}
                     onChange={(e) => setRole(e.target.value)}
                     maxLength={100}
+                  />
+                </div>
+              </div>
+
+              <div className="review-form__row">
+                <div className="review-form__group">
+                  <label htmlFor="review-email" className="review-form__label">
+                    EMAIL *
+                  </label>
+                  <input
+                    id="review-email"
+                    type="email"
+                    className="review-input"
+                    placeholder="you@example.com"
+                    value={email}
+                    onChange={(e) => {
+                      setEmail(e.target.value)
+                      if (error) setError('')
+                    }}
+                    maxLength={120}
+                    required
+                  />
+                </div>
+                <div className="review-form__group">
+                  <label htmlFor="review-phone" className="review-form__label">
+                    PHONE NUMBER *
+                  </label>
+                  <input
+                    id="review-phone"
+                    type="tel"
+                    className="review-input"
+                    placeholder="+91 98765 43210"
+                    value={phone}
+                    onChange={(e) => {
+                      setPhone(e.target.value)
+                      if (error) setError('')
+                    }}
+                    maxLength={20}
+                    required
                   />
                 </div>
               </div>
