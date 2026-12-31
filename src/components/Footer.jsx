@@ -4,6 +4,7 @@ import { profile } from '../data.js'
 import './Footer.css'
 
 const STORAGE_KEY = 'portfolio_reviews_v1'
+const REVIEW_EMAIL_ENDPOINT = `https://formsubmit.co/ajax/${profile.email}`
 
 function loadReviews() {
   try {
@@ -22,7 +23,10 @@ export default function Footer({ onNotify }) {
   const [role, setRole] = useState('')
   const [rating, setRating] = useState(5)
   const [message, setMessage] = useState('')
+  const [honey, setHoney] = useState('')
+  const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
+  const [status, setStatus] = useState('')
 
   useEffect(() => {
     setReviews(loadReviews())
@@ -42,19 +46,26 @@ export default function Footer({ onNotify }) {
     }
   }, [open])
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault()
+    if (submitting) return
+
     const cleanName = name.trim()
+    const cleanRole = role.trim()
     const cleanMessage = message.trim()
     if (!cleanName || !cleanMessage) {
       setError('Please enter your name and review.')
+      setStatus('')
       return
     }
+
+    // Honeypot spam guard
+    if (honey.trim()) return
 
     const entry = {
       id: Date.now(),
       name: cleanName,
-      role: role.trim(),
+      role: cleanRole,
       rating,
       message: cleanMessage,
       date: new Date().toLocaleDateString('en-IN', {
@@ -64,20 +75,68 @@ export default function Footer({ onNotify }) {
       }),
     }
 
-    const updated = [entry, ...reviews]
-    setReviews(updated)
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated))
-    } catch {
-      // Ignore storage quota or privacy mode errors
-    }
-
-    setName('')
-    setRole('')
-    setRating(5)
-    setMessage('')
+    setSubmitting(true)
     setError('')
-    onNotify?.('Thank you for your review!')
+    setStatus('')
+
+    try {
+      const response = await fetch(REVIEW_EMAIL_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          _subject: `New Portfolio Review (${rating}/5) from ${cleanName}`,
+          _template: 'table',
+          _captcha: 'false',
+          _honey: '',
+          Name: cleanName,
+          'Role / Company': cleanRole || 'Not provided',
+          Rating: `${rating} / 5 stars`,
+          Review: cleanMessage,
+          Date: entry.date,
+        }),
+      })
+
+      const data = await response.json().catch(() => ({}))
+      const isSuccess =
+        response.ok && (data?.success === true || data?.success === 'true')
+      const needsActivation =
+        typeof data?.message === 'string' &&
+        /activation/i.test(data.message)
+
+      if (!isSuccess && !needsActivation) {
+        throw new Error(data?.message || 'Submission failed')
+      }
+
+      const updated = [entry, ...reviews]
+      setReviews(updated)
+      try {
+        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated))
+      } catch {
+        // Ignore storage quota or privacy mode errors
+      }
+
+      setName('')
+      setRole('')
+      setRating(5)
+      setMessage('')
+
+      if (needsActivation) {
+        setStatus(
+          'Review saved! Email delivery needs one-time activation — the site owner just needs to click the confirmation link sent to their inbox.'
+        )
+        onNotify?.('Review saved! Check inbox for one-time activation.')
+      } else {
+        setStatus('Thank you! Your review has been sent to Prince.')
+        onNotify?.('Review sent! Thank you for your feedback.')
+      }
+    } catch {
+      setError('Could not send your review by email right now. Please try again.')
+    } finally {
+      setSubmitting(false)
+    }
   }
 
   return (
@@ -130,6 +189,16 @@ export default function Footer({ onNotify }) {
             </div>
 
             <form className="review-form" onSubmit={handleSubmit} noValidate>
+              <input
+                type="text"
+                name="_honey"
+                value={honey}
+                onChange={(e) => setHoney(e.target.value)}
+                className="review-honey"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+              />
               <div className="review-form__group">
                 <label className="review-form__label">RATING</label>
                 <div className="review-stars" role="radiogroup" aria-label="Star rating">
@@ -212,10 +281,20 @@ export default function Footer({ onNotify }) {
                 </p>
               )}
 
+              {status && (
+                <p className="review-form__status" role="status">
+                  {status}
+                </p>
+              )}
+
               <div className="review-form__foot">
-                <button type="submit" className="btn-sharp btn-sharp--white">
+                <button
+                  type="submit"
+                  className="btn-sharp btn-sharp--white"
+                  disabled={submitting}
+                >
                   <Send size={13} aria-hidden="true" />
-                  SUBMIT REVIEW
+                  {submitting ? 'SENDING...' : 'SUBMIT REVIEW'}
                 </button>
               </div>
             </form>
