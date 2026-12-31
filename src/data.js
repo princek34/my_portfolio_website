@@ -21,7 +21,7 @@ export const profile = {
   // Optional: paste your Formspree or Web3Forms endpoint here to send real emails directly
   contactEndpoint: '',
   // Optional: paste your public Web3Forms access key (from web3forms.com) to receive portfolio reviews by email automatically
-  web3formsKey: '',
+  web3formsKey: 'cd8c8a8f-5cd5-4fa9-b73e-9654a289a867',
   linkedin: 'https://linkedin.com/in/prince-kumar-0a24862b3',
   github: 'https://github.com/princek34',
   leetcode: 'https://leetcode.com/u/Princek56',
