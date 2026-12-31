@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
-import { ArrowUp, MessageSquarePlus, Send, Star, X } from 'lucide-react'
+import { ArrowUp, Mail, MessageSquarePlus, Send, Star, X } from 'lucide-react'
 import { profile } from '../data.js'
 import './Footer.css'
 
 const STORAGE_KEY = 'portfolio_reviews_v1'
-const REVIEW_EMAIL_ENDPOINT = `https://formsubmit.co/ajax/${profile.email}`
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit'
 
 function loadReviews() {
   try {
@@ -14,6 +14,23 @@ function loadReviews() {
   } catch {
     return []
   }
+}
+
+function buildMailtoHref(entry) {
+  const subject = encodeURIComponent(
+    `Portfolio Review (${entry.rating}/5) from ${entry.name}`
+  )
+  const lines = [
+    `Name: ${entry.name}`,
+    entry.role ? `Role / Company: ${entry.role}` : null,
+    `Rating: ${entry.rating} / 5 stars`,
+    `Date: ${entry.date}`,
+    '',
+    'Review:',
+    entry.message,
+  ].filter((line) => line !== null)
+  const body = encodeURIComponent(lines.join('\n'))
+  return `mailto:${profile.email}?subject=${subject}&body=${body}`
 }
 
 export default function Footer({ onNotify }) {
@@ -27,6 +44,7 @@ export default function Footer({ onNotify }) {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState('')
   const [status, setStatus] = useState('')
+  const [lastSubmitted, setLastSubmitted] = useState(null)
 
   useEffect(() => {
     setReviews(loadReviews())
@@ -45,6 +63,16 @@ export default function Footer({ onNotify }) {
       window.removeEventListener('keydown', onKeyDown)
     }
   }, [open])
+
+  const saveLocal = (entry) => {
+    const updated = [entry, ...reviews]
+    setReviews(updated)
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated))
+    } catch {
+      // Ignore storage quota or privacy mode errors
+    }
+  }
 
   const handleSubmit = async (event) => {
     event.preventDefault()
@@ -75,65 +103,78 @@ export default function Footer({ onNotify }) {
       }),
     }
 
+    const web3Key = (profile.web3formsKey || '').trim()
+    const customEndpoint = (profile.contactEndpoint || '').trim()
+
     setSubmitting(true)
     setError('')
     setStatus('')
+    setLastSubmitted(null)
 
     try {
-      const response = await fetch(REVIEW_EMAIL_ENDPOINT, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          _subject: `New Portfolio Review (${rating}/5) from ${cleanName}`,
-          _template: 'table',
-          _captcha: 'false',
-          _honey: '',
-          Name: cleanName,
-          'Role / Company': cleanRole || 'Not provided',
-          Rating: `${rating} / 5 stars`,
-          Review: cleanMessage,
-          Date: entry.date,
-        }),
-      })
-
-      const data = await response.json().catch(() => ({}))
-      const isSuccess =
-        response.ok && (data?.success === true || data?.success === 'true')
-      const needsActivation =
-        typeof data?.message === 'string' &&
-        /activation/i.test(data.message)
-
-      if (!isSuccess && !needsActivation) {
-        throw new Error(data?.message || 'Submission failed')
-      }
-
-      const updated = [entry, ...reviews]
-      setReviews(updated)
-      try {
-        window.localStorage.setItem(STORAGE_KEY, JSON.stringify(updated))
-      } catch {
-        // Ignore storage quota or privacy mode errors
+      if (web3Key) {
+        const response = await fetch(WEB3FORMS_ENDPOINT, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: web3Key,
+            subject: `New Portfolio Review (${rating}/5) from ${cleanName}`,
+            from_name: cleanName,
+            name: cleanName,
+            role: cleanRole || 'Not provided',
+            rating: `${rating} / 5 stars`,
+            message: cleanMessage,
+            date: entry.date,
+          }),
+        })
+        const data = await response.json().catch(() => ({}))
+        if (!response.ok || !data?.success) {
+          throw new Error(data?.message || 'Web3Forms failed')
+        }
+        saveLocal(entry)
+        setStatus('Thank you! Your review has been sent to Prince.')
+        onNotify?.('Review sent! Thank you for your feedback.')
+      } else if (customEndpoint) {
+        const response = await fetch(customEndpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            subject: `New Portfolio Review (${rating}/5) from ${cleanName}`,
+            name: cleanName,
+            role: cleanRole || 'Not provided',
+            rating: `${rating} / 5 stars`,
+            message: cleanMessage,
+            date: entry.date,
+          }),
+        })
+        if (!response.ok) {
+          throw new Error('Submission failed')
+        }
+        saveLocal(entry)
+        setStatus('Thank you! Your review has been sent to Prince.')
+        onNotify?.('Review sent! Thank you for your feedback.')
+      } else {
+        saveLocal(entry)
+        setLastSubmitted(entry)
+        setStatus('Review saved! Click below to send it directly to Prince by email.')
+        onNotify?.('Review saved! Thank you for your feedback.')
       }
 
       setName('')
       setRole('')
       setRating(5)
       setMessage('')
-
-      if (needsActivation) {
-        setStatus(
-          'Review saved! Email delivery needs one-time activation — the site owner just needs to click the confirmation link sent to their inbox.'
-        )
-        onNotify?.('Review saved! Check inbox for one-time activation.')
-      } else {
-        setStatus('Thank you! Your review has been sent to Prince.')
-        onNotify?.('Review sent! Thank you for your feedback.')
-      }
     } catch {
-      setError('Could not send your review by email right now. Please try again.')
+      setError(
+        'Could not send automatically right now. Please try again or email it directly below.'
+      )
+      setLastSubmitted(entry)
     } finally {
       setSubmitting(false)
     }
@@ -296,6 +337,15 @@ export default function Footer({ onNotify }) {
                   <Send size={13} aria-hidden="true" />
                   {submitting ? 'SENDING...' : 'SUBMIT REVIEW'}
                 </button>
+                {lastSubmitted && (
+                  <a
+                    href={buildMailtoHref(lastSubmitted)}
+                    className="btn-sharp btn-sharp--outline"
+                  >
+                    <Mail size={13} aria-hidden="true" />
+                    SEND VIA EMAIL
+                  </a>
+                )}
               </div>
             </form>
 
